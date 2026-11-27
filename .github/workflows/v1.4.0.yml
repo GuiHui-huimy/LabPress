@@ -12,6 +12,7 @@ on:
       - 'bin/**'
       - 'tests/**'
       - 'plugins/**'
+      - 'examples/**'
       - 'languages/**'
       - 'tools/**'
       - '.github/workflows/v1.4.0.yml'
@@ -25,6 +26,7 @@ on:
       - 'bin/**'
       - 'tests/**'
       - 'plugins/**'
+      - 'examples/**'
       - 'languages/**'
       - 'tools/**'
 
@@ -71,7 +73,7 @@ jobs:
 
       - name: PHP syntax
         run: |
-          find core includes install migrations bin tests plugins tools -name '*.php' -print0 \
+          find core includes install migrations bin tests plugins examples tools -name '*.php' -print0 \
             | xargs -0 -n1 php -l
           php -l install.php
           php -l admin/views/dashboard.php
@@ -101,6 +103,9 @@ jobs:
 
       - name: Trace tests
         run: php tests/trace.php
+
+      - name: Content type tests
+        run: php tests/content.php
 
       - name: HTTP smoke
         run: |

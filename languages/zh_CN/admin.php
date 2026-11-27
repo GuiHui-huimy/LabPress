@@ -33,6 +33,13 @@ return [
     'trace_context' => '上下文',
     'trace_all' => '全部',
     'trace_filter' => '筛选',
+    'content_list' => '列表',
+    'content_items' => '条内容',
+    'content_search' => '搜索',
+    'content_saved' => '已保存',
+    'content_deleted' => '已删除',
+    'content_delete_confirm' => '确定删除这条内容吗？',
+    'content_csrf_invalid' => '安全令牌无效，请刷新页面重试',
     'logout' => '退出登录',
     'no_permission' => '无权限',
     'default_password_warning' => '您当前正在使用默认密码（lab123456），请立即修改以确保安全。',
@@ -56,6 +63,7 @@ return [
     'error' => '操作失败',
     'success' => '操作成功',
     'page_not_found' => '页面未找到',
+    'page_error' => '页面出错了',
 
     // 登录页
     'login_title' => '后台登录',

@@ -54,6 +54,11 @@ final class Registry
         return self::$pages;
     }
 
+    public static function remove(string $slug): void
+    {
+        unset(self::$pages[$slug]);
+    }
+
     private static function message(string $key, string $fallback): string
     {
         $text = function_exists('__') ? __($key, 'admin') : $fallback;

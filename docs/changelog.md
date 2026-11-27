@@ -17,7 +17,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `router.php` + additive `.htaccess` rewrite: only paths without a real file reach the router; existing pages and assets keep serving.
 - `Request` / `Reply` HTTP value objects and `lp_route()` named-URL helper.
 - Append-only trace (`storage/logs/trace-YYYYMMDD.jsonl`): one request event per web request plus plugin `Trace::event()` calls; admin view at `?view=traces` with date/action/result filters.
-- `tests/services.php` and `tests/router.php` coverage for the new extension points.
+- Content types (`LabPress\Content\ContentTypes` / `ContentType` / `ContentRepository` / `ContentAdmin` / `ContentApi`): plugins declare a table and fields, get a generated admin CRUD page, read-only JSON API at `/api/v1/content/{type}`, declared-column reads/writes, search/filter/pagination, and i18n overlay for translatable fields.
+- Manifest v2 `content_types` declarations and schema validation.
+- `examples/example-notes` reference plugin: activation table/seed, admin page, `/notes`, `/notes/{id}`, `/api/v1/notes`, `per_page` setting, and translations.
+- `tests/services.php`, `tests/router.php`, `tests/content.php` coverage for the new extension points.
 - `__()` now resolves through the `i18n` service, so a plugin or site config can replace the translation engine.
 
 ## [1.3.0] - 2026-11-27

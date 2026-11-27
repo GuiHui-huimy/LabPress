@@ -96,6 +96,27 @@
       },
       "additionalProperties": false
     },
+    "content_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "table", "fields"],
+        "properties": {
+          "key": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$"},
+          "table": {"type": "string", "pattern": "^[A-Za-z0-9_]{1,64}$"},
+          "id_field": {"type": "string", "default": "id"},
+          "fields": {"type": "object", "minProperties": 1},
+          "translatable": {"type": "array", "items": {"type": "string"}},
+          "admin": {"type": "object"},
+          "api": {"type": "object"},
+          "i18n": {"type": "object"},
+          "list": {"type": "object"},
+          "route": {"type": "object"},
+          "per_page": {"type": "integer", "minimum": 1}
+        },
+        "additionalProperties": false
+      }
+    },
     "settings": {
       "type": "array",
       "items": {

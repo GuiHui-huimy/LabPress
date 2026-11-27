@@ -1,0 +1,40 @@
+{
+  "slug": "example-notes",
+  "name": "Example Notes",
+  "version": "1.0.0",
+  "description": "Reference plugin for v1.4 content types: a notes table, admin CRUD, front routes, JSON API, settings and i18n.",
+  "author": "LabPress Community",
+  "license": "GPL-3.0-or-later",
+  "requires": {
+    "core": ">=1.4.0-dev",
+    "php": ">=8.1"
+  },
+  "provides": ["example-notes"],
+  "conflicts": [],
+  "settings": [
+    {
+      "key": "per_page",
+      "type": "number",
+      "label": "每页条数",
+      "default": 6,
+      "required": true
+    }
+  ],
+  "content_types": [
+    {
+      "key": "notes",
+      "table": "example_notes",
+      "label": "示例笔记",
+      "fields": {
+        "title": {"type": "text", "label": "标题", "required": true, "translatable": true, "maxlength": 200, "searchable": true, "list": true},
+        "summary": {"type": "text", "label": "摘要", "translatable": true, "maxlength": 500, "searchable": true, "list": true},
+        "body": {"type": "textarea", "label": "正文", "translatable": true, "searchable": true},
+        "published": {"type": "boolean", "label": "已发布", "list": true}
+      },
+      "admin": {"title": "示例笔记", "permission": "all", "page": "content-notes"},
+      "api": {"public": true},
+      "i18n": {"entity": "notes"},
+      "list": {"per_page": 6}
+    }
+  ]
+}

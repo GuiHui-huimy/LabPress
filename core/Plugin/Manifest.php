@@ -88,6 +88,26 @@ final class Manifest
         $adminPages = is_array($input['admin_pages'] ?? null) ? array_values($input['admin_pages']) : [];
         $services = is_array($input['services'] ?? null) ? $input['services'] : [];
         $routes = is_array($input['routes'] ?? null) ? $input['routes'] : [];
+        $contentTypes = is_array($input['content_types'] ?? null) ? $input['content_types'] : [];
+        $contentTypeList = static function ($entries): array {
+            if (!is_array($entries)) {
+                return [];
+            }
+            $list = [];
+            foreach ($entries as $entry) {
+                if (!is_array($entry)) {
+                    $list[] = ['key' => '', 'table' => '', 'fields' => [], 'translatable' => []];
+                    continue;
+                }
+                $list[] = [
+                    'key' => (string)($entry['key'] ?? ''),
+                    'table' => (string)($entry['table'] ?? ''),
+                    'fields' => is_array($entry['fields'] ?? null) ? $entry['fields'] : [],
+                    'translatable' => is_array($entry['translatable'] ?? null) ? $entry['translatable'] : [],
+                ];
+            }
+            return $list;
+        };
         $routeList = static function ($entries): array {
             if (!is_array($entries)) {
                 return [];
@@ -142,6 +162,7 @@ final class Manifest
                 'front' => $routeList($routes['front'] ?? []),
                 'api' => $routeList($routes['api'] ?? []),
             ],
+            'content_types' => $contentTypeList($contentTypes),
             'legacy' => $legacy,
         ];
     }
@@ -257,6 +278,28 @@ final class Manifest
                         break 2;
                     }
                 }
+            }
+        }
+
+        $contentTypes = is_array($manifest['content_types'] ?? null) ? $manifest['content_types'] : [];
+        foreach ($contentTypes as $type) {
+            if (!is_array($type)) {
+                $errors[] = 'content_types 的条目必须是对象。';
+                break;
+            }
+            $key = (string)($type['key'] ?? '');
+            if (!preg_match('/^[a-z][a-z0-9_-]{1,63}$/', $key)) {
+                $errors[] = 'content_types.key 格式不正确。';
+                break;
+            }
+            $table = (string)($type['table'] ?? '');
+            if (!preg_match('/^[A-Za-z0-9_]{1,64}$/', $table)) {
+                $errors[] = 'content_types.table 格式不正确。';
+                break;
+            }
+            if (!is_array($type['fields'] ?? null) || $type['fields'] === []) {
+                $errors[] = 'content_types.fields 不能为空。';
+                break;
             }
         }
 

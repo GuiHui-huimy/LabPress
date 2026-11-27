@@ -33,6 +33,13 @@ return [
     'trace_context' => 'Context',
     'trace_all' => 'All',
     'trace_filter' => 'Filter',
+    'content_list' => 'List',
+    'content_items' => 'items',
+    'content_search' => 'Search',
+    'content_saved' => 'Saved',
+    'content_deleted' => 'Deleted',
+    'content_delete_confirm' => 'Delete this item?',
+    'content_csrf_invalid' => 'Invalid security token. Refresh and try again.',
     'logout' => 'Logout',
     'no_permission' => 'No Permission',
 
@@ -55,6 +62,7 @@ return [
     'error' => 'Operation failed',
     'success' => 'Operation successful',
     'page_not_found' => 'Page not found',
+    'page_error' => 'Page error',
 
     // 登录页
     'login_title' => 'Admin Login',

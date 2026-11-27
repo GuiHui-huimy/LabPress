@@ -1,11 +1,12 @@
 # Plugin Examples
 
-This chapter shows the shipped plugins in LabPress 1.3.0 and the patterns they use. The examples focus on the current APIs: Manifest v2, `Settings`, `Admin\Registry`, `I18n\Repository`, and `I18n\EntityRegistry`.
+This chapter shows the shipped plugins in LabPress 1.4.0 and the patterns they use. The examples focus on the current APIs: Manifest v2, `Settings`, `Admin\Registry`, `ContentTypes`, `I18n\Repository`, and `I18n\EntityRegistry`.
 
 The default checkout contains:
 
 - `footer-info` — Footer Info 3.0, using the Plugin Settings API.
 - `dynamic-multilang` — Dynamic Multi-Language 3.0, using the v2 translation repository and entity registry.
+- `examples/example-notes` — Content Types reference plugin, using `ContentTypes`, `ContentRepository`, generated admin CRUD, routes and i18n.
 
 A minimal teaching plugin can be created under any valid slug, for example `hello-word`.
 
@@ -157,6 +158,28 @@ The `translate` filter handles `__custom` keys and the `site_config` field map. 
 ### 4.4 Workbench
 
 `admin-page.php` is an Admin Registry callback. It verifies CSRF, saves values through `Repository::set()`, prefetches entity values, and shows completion counts. It does not call `hasPermission()`.
+
+## 4.5 Content Types Example
+
+`examples/example-notes` keeps its own table and declares it to the kernel:
+
+```php
+ContentTypes::register([
+    'key' => 'notes',
+    'table' => 'example_notes',
+    'fields' => [
+        'title' => ['type' => 'text', 'label' => 'Title', 'required' => true, 'translatable' => true],
+        'summary' => ['type' => 'text', 'label' => 'Summary', 'translatable' => true],
+        'body' => ['type' => 'textarea', 'label' => 'Body', 'translatable' => true],
+        'published' => ['type' => 'boolean', 'label' => 'Published'],
+    ],
+    'admin' => ['title' => 'Notes', 'permission' => 'all', 'page' => 'content-notes'],
+    'api' => ['public' => true],
+    'i18n' => ['entity' => 'notes'],
+]);
+```
+
+The activation hook creates `example_notes`, seeds four rows and keeps the table on uninstall. The plugin then registers `/notes`, `/notes/{id}` and `/api/v1/notes`; the kernel contributes `/api/v1/content/notes` and the generated admin page. `ContentRepository` reads only declared columns and overlays translations, so the plugin never duplicates CRUD or i18n code. Copy the directory into `plugins/example-notes` to try it.
 
 ## 5. Patterns
 

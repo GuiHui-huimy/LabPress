@@ -179,6 +179,7 @@ nav:
     - Building a Plugin: plugins-dev/develop.md
     - Services: plugins-dev/services.md
     - Routing: plugins-dev/routing.md
+    - Content Types: plugins-dev/content-types.md
     - Tracing: plugins-dev/tracing.md
     - Hooks Reference: plugins-dev/hooks-reference.md
     - Examples: plugins-dev/examples.md

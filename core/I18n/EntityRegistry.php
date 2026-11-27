@@ -76,6 +76,11 @@ final class EntityRegistry
         return self::$entities;
     }
 
+    public static function remove(string $name): void
+    {
+        unset(self::$entities[$name]);
+    }
+
     /**
      * Read the source value from the entity table. For dynamic/custom entities
      * the caller supplies the value directly.

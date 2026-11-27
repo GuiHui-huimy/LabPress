@@ -65,6 +65,32 @@ Route declarations describe front and API endpoints. They are metadata for revie
 
 `path` is required and must start with `/`. Supported methods are `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`, and `ANY`. See [Routing](routing.md).
 
+## Content types
+
+Content types are declared here as metadata for review and tooling, then registered at boot with `ContentTypes::register()`:
+
+```json
+{
+  "content_types": [
+    {
+      "key": "notes",
+      "table": "example_notes",
+      "label": "Notes",
+      "fields": {
+        "title": {"type": "text", "label": "Title", "required": true, "translatable": true},
+        "published": {"type": "boolean", "label": "Published"}
+      },
+      "admin": {"page": "content-notes", "permission": "all"},
+      "api": {"public": true},
+      "i18n": {"entity": "notes"},
+      "list": {"per_page": 10}
+    }
+  ]
+}
+```
+
+The plugin still creates its table during activation. See [Content Types](content-types.md).
+
 ## Settings schema
 
 `plugin.json` can declare settings fields. The core renders the page and stores values in `plugins.settings_json`; a plugin can also call `LabPress::registerSettings()` when it needs a custom schema.
