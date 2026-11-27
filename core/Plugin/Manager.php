@@ -235,6 +235,7 @@ final class Manager
         Hooks::doActionForPlugin('plugin_deactivation', $slug, $slug);
         self::db()->prepare('UPDATE plugins SET status = 0 WHERE slug = ?')->execute([$slug]);
         \LabPress\Services::withdrawOwner($slug);
+        \LabPress\Routing\Router::removeOwner($slug);
         Hooks::doAction('plugin_deactivated', $slug);
         Logger::audit('plugin_deactivate', $slug, 'ok');
         return true;
@@ -248,6 +249,7 @@ final class Manager
         }
         Hooks::doActionForPlugin('plugin_uninstalled', $slug, $slug);
         \LabPress\Services::withdrawOwner($slug);
+        \LabPress\Routing\Router::removeOwner($slug);
         Logger::audit('plugin_uninstall', $slug, 'ok');
         return true;
     }

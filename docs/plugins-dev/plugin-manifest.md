@@ -50,6 +50,21 @@ v1.4.0 manifests may declare which replaceable services a plugin provides or int
 
 Declarations are metadata for review and compatibility checks; the actual provider is registered during plugin boot with `Services::provide()`. The service name must match the kernel definition (`i18n`, `media`, or `search` for built-ins) or include a `contract` option when providing a new extension service. See [Services](services.md).
 
+## Routes
+
+Route declarations describe front and API endpoints. They are metadata for review and conflict checks; the callable is registered in `plugin.php`:
+
+```json
+{
+  "routes": {
+    "front": [{"path": "/reading-list", "methods": ["GET"]}],
+    "api": [{"methods": ["GET", "POST"], "path": "/api/v1/reading-list"}]
+  }
+}
+```
+
+`path` is required and must start with `/`. Supported methods are `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`, and `ANY`. See [Routing](routing.md).
+
 ## Settings schema
 
 `plugin.json` can declare settings fields. The core renders the page and stores values in `plugins.settings_json`; a plugin can also call `LabPress::registerSettings()` when it needs a custom schema.

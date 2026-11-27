@@ -600,6 +600,16 @@ function __($key, $module = 'common') {
 }
 
 /**
+ * 按命名路由生成 URL（v1.4.0）。
+ *
+ * @param array<string,mixed> $params
+ */
+function lp_route(string $name, array $params = [], bool $absolute = false): string
+{
+    return \LabPress\Routing\Router::url($name, $params, $absolute);
+}
+
+/**
  * 翻译并直接输出（等价于 echo __($key, $module)）
  */
 function _e($key, $module = 'common') {

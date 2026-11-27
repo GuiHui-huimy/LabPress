@@ -82,6 +82,20 @@
       },
       "additionalProperties": false
     },
+    "routes": {
+      "type": "object",
+      "properties": {
+        "front": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/route"}
+        },
+        "api": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/route"}
+        }
+      },
+      "additionalProperties": false
+    },
     "settings": {
       "type": "array",
       "items": {
@@ -112,6 +126,37 @@
     "admin_pages": {
       "type": "array",
       "items": {"type": "object"}
+    }
+  },
+  "definitions": {
+    "route": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "handler": {
+          "type": "string",
+          "description": "Optional declaration such as ExampleController@index; the plugin still registers the callable at boot."
+        },
+        "method": {
+          "type": "string",
+          "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "ANY"]
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "ANY"]
+          }
+        },
+        "name": {"type": "string"},
+        "permission": {"type": "string"},
+        "description": {"type": "string"}
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

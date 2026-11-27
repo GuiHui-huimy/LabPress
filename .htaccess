@@ -1,0 +1,9 @@
+# LabPress v1.4.0
+# Rewrite only paths that do not map to a real file or directory, so existing
+# PHP pages, assets, uploads and storage rules keep their current behaviour.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ router.php [L,QSA]
+</IfModule>

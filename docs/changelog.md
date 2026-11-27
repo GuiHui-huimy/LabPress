@@ -12,7 +12,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Contracts `I18nInterface`, `MediaInterface`, `SearchInterface`; defaults `CoreI18n`, `CoreMedia`, `CoreSearch`.
 - `storage/config/services.example.php` for hosting-level service overrides.
 - Manifest v2 `services.provides` / `services.replaces` declarations and schema validation.
-- `tests/services.php` coverage for defaults, priority, factories, contracts, replacement, withdrawal, and manifest parsing.
+- Manifest v2 `routes.front` / `routes.api` declarations and schema validation.
+- Request-scoped `Router` with named routes, groups, optional/constrained parameters, API JSON replies, 404/405 handling, and plugin owner withdrawal.
+- `router.php` + additive `.htaccess` rewrite: only paths without a real file reach the router; existing pages and assets keep serving.
+- `Request` / `Reply` HTTP value objects and `lp_route()` named-URL helper.
+- `tests/services.php` and `tests/router.php` coverage for the new extension points.
 - `__()` now resolves through the `i18n` service, so a plugin or site config can replace the translation engine.
 
 ## [1.3.0] - 2026-11-27

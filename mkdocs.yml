@@ -178,6 +178,7 @@ nav:
     - Introduction: plugins-dev/intro.md
     - Building a Plugin: plugins-dev/develop.md
     - Services: plugins-dev/services.md
+    - Routing: plugins-dev/routing.md
     - Hooks Reference: plugins-dev/hooks-reference.md
     - Examples: plugins-dev/examples.md
   - Reference:

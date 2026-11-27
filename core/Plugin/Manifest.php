@@ -87,6 +87,35 @@ final class Manifest
         $settings = is_array($input['settings'] ?? null) ? array_values($input['settings']) : [];
         $adminPages = is_array($input['admin_pages'] ?? null) ? array_values($input['admin_pages']) : [];
         $services = is_array($input['services'] ?? null) ? $input['services'] : [];
+        $routes = is_array($input['routes'] ?? null) ? $input['routes'] : [];
+        $routeList = static function ($entries): array {
+            if (!is_array($entries)) {
+                return [];
+            }
+            $list = [];
+            foreach ($entries as $entry) {
+                if (is_string($entry)) {
+                    $entry = ['path' => $entry];
+                }
+                if (!is_array($entry)) {
+                    $list[] = ['path' => '', 'methods' => ['GET'], 'name' => '', 'handler' => '', 'permission' => '', 'description' => ''];
+                    continue;
+                }
+                $methods = array_values(array_unique(array_map(
+                    static fn($method): string => strtoupper(trim((string)$method)),
+                    is_array($entry['methods'] ?? null) ? $entry['methods'] : [(string)($entry['method'] ?? 'GET')]
+                )));
+                $list[] = [
+                    'path' => (string)($entry['path'] ?? ''),
+                    'methods' => $methods === [] ? ['GET'] : $methods,
+                    'name' => (string)($entry['name'] ?? ''),
+                    'handler' => (string)($entry['handler'] ?? ''),
+                    'permission' => (string)($entry['permission'] ?? ''),
+                    'description' => (string)($entry['description'] ?? ''),
+                ];
+            }
+            return $list;
+        };
 
         return [
             'schema_version' => $legacy ? self::LEGACY_SCHEMA_VERSION : self::SCHEMA_VERSION,
@@ -108,6 +137,10 @@ final class Manifest
             'services' => [
                 'provides' => array_values(array_filter(array_map('strval', (array)($services['provides'] ?? [])), static fn(string $v): bool => $v !== '')),
                 'replaces' => array_values(array_filter(array_map('strval', (array)($services['replaces'] ?? [])), static fn(string $v): bool => $v !== '')),
+            ],
+            'routes' => [
+                'front' => $routeList($routes['front'] ?? []),
+                'api' => $routeList($routes['api'] ?? []),
             ],
             'legacy' => $legacy,
         ];
@@ -198,6 +231,31 @@ final class Manifest
                 if (!is_string($value) || !preg_match('/^[a-z][a-z0-9_.-]{1,63}$/', $value)) {
                     $errors[] = 'services.' . $key . ' 的服务名格式不正确。';
                     break;
+                }
+            }
+        }
+
+        $routes = is_array($manifest['routes'] ?? null) ? $manifest['routes'] : [];
+        foreach (['front', 'api'] as $area) {
+            if (!is_array($routes[$area] ?? null)) {
+                $errors[] = 'routes.' . $area . ' 必须是数组。';
+                continue;
+            }
+            foreach ($routes[$area] as $route) {
+                if (!is_array($route)) {
+                    $errors[] = 'routes.' . $area . ' 的条目必须是对象。';
+                    break;
+                }
+                $path = (string)($route['path'] ?? '');
+                if ($path === '' || !str_starts_with($path, '/') || str_contains($path, '..')) {
+                    $errors[] = 'routes.' . $area . ' 的 path 必须以 / 开头且不能包含 ..。';
+                    break;
+                }
+                foreach ((array)($route['methods'] ?? []) as $method) {
+                    if (!in_array(strtoupper((string)$method), ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS', 'ANY'], true)) {
+                        $errors[] = 'routes.' . $area . ' 包含不支持的 HTTP 方法。';
+                        break 2;
+                    }
                 }
             }
         }
