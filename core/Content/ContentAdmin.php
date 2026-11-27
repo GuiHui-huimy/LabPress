@@ -167,14 +167,14 @@ final class ContentAdmin
                         <input type="hidden" name="csrf_token" value="<?= e(lp_csrf_token()) ?>">
                         <input type="hidden" name="id" value="<?= (int)$editId ?>">
                         <?php foreach ($type->editableFields() as $field): ?>
-                            <?php $meta = $type->field($field); $value = $row[$field] ?? ''; ?>
+                            <?php $meta = $type->field($field); $value = $row[$field] ?? ''; $fieldType = (string)$meta['type']; ?>
                             <label style="display:block;margin-bottom:12px;">
                                 <span class="field-label"><?= e((string)$meta['label']) ?><?= !empty($meta['required']) ? ' *' : '' ?></span>
-                                <?php if (($meta['type'] ?? '') === 'textarea' || ($meta['type'] ?? '') === 'richtext'): ?>
-                                    <textarea name="fields[<?= e($field) ?>]" rows="<?= ($meta['type'] ?? '') === 'richtext' ? 10 : 4 ?>" <?= !empty($meta['required']) ? 'required' : '' ?>><?= e((string)$value) ?></textarea>
-                                <?php elseif (($meta['type'] ?? '') === 'boolean'): ?>
+                                <?php if ($fieldType === 'textarea' || $fieldType === 'richtext'): ?>
+                                    <textarea name="fields[<?= e($field) ?>]" rows="<?= $fieldType === 'richtext' ? 10 : 4 ?>" <?= !empty($meta['required']) ? 'required' : '' ?>><?= e((string)$value) ?></textarea>
+                                <?php elseif ($fieldType === 'boolean'): ?>
                                     <input type="checkbox" name="fields[<?= e($field) ?>]" value="1" <?= !empty($value) ? 'checked' : '' ?>>
-                                <?php elseif (($meta['type'] ?? '') === 'select'): ?>
+                                <?php elseif ($fieldType === 'select'): ?>
                                     <select name="fields[<?= e($field) ?>]">
                                         <?php foreach ((array)($meta['options'] ?? []) as $optionValue => $optionLabel): ?>
                                             <option value="<?= e((string)$optionValue) ?>" <?= (string)$value === (string)$optionValue ? 'selected' : '' ?>><?= e((string)$optionLabel) ?></option>

@@ -15,7 +15,7 @@
                     $target = ($menu['target'] === '_blank') ? ' target="_blank" rel="noopener"' : '';
                     $menuItemHtml = sprintf(
                         '<a href="%s"%s>%s</a>',
-                        htmlspecialchars($menu['url']),
+                        htmlspecialchars(lp_localized_url((string)$menu['url'])),
                         $target,
                         htmlspecialchars($menu['title'])
                     );

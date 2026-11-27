@@ -137,7 +137,7 @@ if ($options['content_type']) {
     'i18n' => ['entity' => '__SLUG___items'],
 ]);
 
-\LabPress_Hooks::addAction('plugin_activation', static function ($activated): void {
+Hooks::addAction('plugin_activation', static function ($activated): void {
     if (strtolower((string)$activated) !== '__SLUG__') {
         return;
     }
@@ -190,6 +190,7 @@ $php = <<<'PHP'
  */
 
 use LabPress\Admin\Registry;
+use LabPress\Hooks;
 use LabPress\Http\Reply;
 use LabPress\Http\Request;
 use LabPress\Plugin\Settings;
@@ -221,11 +222,16 @@ Router::get('/__SLUG__/api', static function (Request $request): Reply {
  * The plugin settings page is registered through Admin\Registry; the core
  * handles login, permission, CSRF and exception rendering.
  */
-Registry::register('__SLUG__-settings', __('__SLUG___title', 'plugin:__SLUG__'), static function (): void {
-    $settings = Settings::all('__SLUG__');
-    echo '<div class="card"><div class="card-header"><h3>' . e(__('__SLUG___title', 'plugin:__SLUG__')) . '</h3></div>';
-    echo '<div class="card-body"><p>' . e(__('__SLUG___intro', 'plugin:__SLUG__')) . '</p>';
-    echo '<p><strong>' . e(__('__SLUG___greeting', 'plugin:__SLUG__')) . ':</strong> ' . e((string)($settings['greeting'] ?? '')) . '</p>';
+$pluginSlug = '__SLUG__';
+$module = 'plugin:' . $pluginSlug;
+$titleKey = '__SLUG___title';
+$introKey = '__SLUG___intro';
+$greetingKey = '__SLUG___greeting';
+Registry::register('__SLUG__-settings', __($titleKey, $module), static function () use ($module, $titleKey, $introKey, $greetingKey, $pluginSlug): void {
+    $settings = Settings::all($pluginSlug);
+    echo '<div class="card"><div class="card-header"><h3>' . e(__($titleKey, $module)) . '</h3></div>';
+    echo '<div class="card-body"><p>' . e(__($introKey, $module)) . '</p>';
+    echo '<p><strong>' . e(__($greetingKey, $module)) . ':</strong> ' . e((string)($settings['greeting'] ?? '')) . '</p>';
     echo '</div></div>';
 }, 'all', 'all');
 PHP;

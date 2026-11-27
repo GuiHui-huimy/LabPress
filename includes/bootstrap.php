@@ -15,7 +15,7 @@ define('LABPRESS_BOOTSTRAPPED', true);
 define('LABPRESS_ROOT', dirname(__DIR__));
 define('LABPRESS_STORAGE', LABPRESS_ROOT . '/storage');
 if (!defined('LABPRESS_VERSION')) {
-    define('LABPRESS_VERSION', '1.4.0-dev');
+    define('LABPRESS_VERSION', '1.4.0');
 }
 
 spl_autoload_register(static function (string $class): void {
@@ -69,6 +69,7 @@ $siteConfig += [
     'timezone' => 'Asia/Shanghai',
     'debug' => false,
     'session' => [],
+    'market' => [],
 ];
 if (getenv('LABPRESS_DEBUG') !== false) {
     $siteConfig['debug'] = filter_var(getenv('LABPRESS_DEBUG'), FILTER_VALIDATE_BOOLEAN);
@@ -155,7 +156,34 @@ if (!function_exists('lp_bootstrap_db')) {
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
         $pdo->exec("SET time_zone = '" . date('P') . "'");
+        try {
+            $questionRow = $pdo->query("SHOW SESSION STATUS LIKE 'Questions'")->fetch(PDO::FETCH_ASSOC);
+            $GLOBALS['lp_sql_baseline'] = (int)($questionRow['Value'] ?? 0);
+        } catch (Throwable) {
+            $GLOBALS['lp_sql_baseline'] = null;
+        }
         return $pdo;
+    }
+}
+
+if (!function_exists('lp_sql_query_count')) {
+    /**
+     * Approximate statement count for this request, based on the session's
+     * Questions counter. It includes the counter query itself.
+     */
+    function lp_sql_query_count(): int
+    {
+        global $pdo;
+        if (!$pdo instanceof PDO || !isset($GLOBALS['lp_sql_baseline'])) {
+            return 0;
+        }
+        try {
+            $row = $pdo->query("SHOW SESSION STATUS LIKE 'Questions'")->fetch(PDO::FETCH_ASSOC);
+            $current = (int)($row['Value'] ?? 0);
+            return max(0, $current - (int)$GLOBALS['lp_sql_baseline'] - 1);
+        } catch (Throwable) {
+            return 0;
+        }
     }
 }
 

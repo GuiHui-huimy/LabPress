@@ -81,6 +81,20 @@ echo lp_route('reading-list.show', ['slug' => 'dune', 'ref' => 'home']);
 
 Unused parameters become the query string. `lp_route(..., true)` prefixes scheme and host.
 
+## Language prefixes
+
+When `router.php` handles a prefixed request such as `/en/reading-list/dune`, it removes the prefix before matching, sets the request locale, and passes `/reading-list/dune` to the handler. `Router::url()` and `lp_route()` automatically put the active prefix back, so generated links stay inside the current language.
+
+```php
+Router::get('/reading-list/{slug}', $handler, ['name' => 'reading-list.show']);
+
+// Request: /en/reading-list/dune
+echo lp_route('reading-list.show', ['slug' => 'dune']);
+// /en/reading-list/dune
+```
+
+`$request->path()` is the unprefixed path. Use `lp_language_url()` when you need an explicit locale rather than the active one.
+
 ## Method and error behaviour
 
 - `HEAD` automatically uses a `GET` route and drops the body.

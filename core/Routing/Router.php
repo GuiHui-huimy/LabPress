@@ -24,6 +24,7 @@ final class Router
     private static array $options = [];
     private static int $counter = 0;
     private static string $basePath = '';
+    private static string $languagePrefix = '';
     private static ?Route $current = null;
 
     /**
@@ -110,8 +111,16 @@ final class Router
     {
         self::$current = null;
         $allowed = [];
+        $path = $request->path();
+        if (self::$languagePrefix !== '') {
+            if ($path === self::$languagePrefix) {
+                $path = '/';
+            } elseif (str_starts_with($path, self::$languagePrefix . '/')) {
+                $path = substr($path, strlen(self::$languagePrefix)) ?: '/';
+            }
+        }
         foreach (self::$routes as $route) {
-            $params = $route->match($request->path());
+            $params = $route->match($path);
             if ($params === null) {
                 continue;
             }
@@ -124,7 +133,7 @@ final class Router
                 continue;
             }
             self::$current = $route;
-            $reply = self::invoke($route, $request->withParams($params), $params);
+            $reply = self::invoke($route, $request->withPath($path)->withParams($params), $params);
             if ($request->method() === 'HEAD') {
                 $reply = $reply->withBody('');
             }
@@ -220,6 +229,14 @@ final class Router
             throw new RuntimeException('Unknown route: ' . $name);
         }
         $path = $route->url($params, self::$basePath);
+        if (self::$languagePrefix !== '') {
+            $base = rtrim(self::$basePath, '/');
+            if ($base !== '' && str_starts_with($path, $base)) {
+                $path = $base . self::$languagePrefix . substr($path, strlen($base));
+            } else {
+                $path = self::$languagePrefix . ($path === '/' ? '/' : $path);
+            }
+        }
         if (!$absolute) {
             return $path;
         }
@@ -273,6 +290,21 @@ final class Router
         return self::$basePath;
     }
 
+    public static function setLanguagePrefix(string $prefix): void
+    {
+        $prefix = trim($prefix);
+        if ($prefix === '') {
+            self::$languagePrefix = '';
+            return;
+        }
+        self::$languagePrefix = '/' . trim($prefix, '/');
+    }
+
+    public static function languagePrefix(): string
+    {
+        return self::$languagePrefix;
+    }
+
     public static function reset(): void
     {
         self::$routes = [];
@@ -280,6 +312,7 @@ final class Router
         self::$options = [];
         self::$counter = 0;
         self::$basePath = '';
+        self::$languagePrefix = '';
         self::$current = null;
     }
 

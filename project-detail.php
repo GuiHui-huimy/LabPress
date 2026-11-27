@@ -6,7 +6,9 @@ $id = (int)($_GET['id'] ?? 0);
 $project = getProjectById($id);
 if (!$project) {
     header("HTTP/1.0 404 Not Found");
-    echo '<!DOCTYPE html><html <?= lp_html_lang_attr() ?>><head><meta charset="UTF-8"><title>' . __('project_not_found', 'projects') . '</title></head><body><p style="text-align:center;margin-top:4rem;">' . __('project_not_found', 'projects') . '</p></body></html>';
+    echo '<!DOCTYPE html><html <?= lp_html_lang_attr() ?>><head><meta charset="UTF-8"><title>' . __('project_not_found', 'projects') . '</title>
+    <?= lp_html_base() ?>
+    <?= lp_seo_meta() ?></head><body><p style="text-align:center;margin-top:4rem;">' . __('project_not_found', 'projects') . '</p></body></html>';
     exit;
 }
 
@@ -41,6 +43,8 @@ $catUrl    = 'projects.php?category=' . urlencode($project['category_slug']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title><?= getFullTitle($title) ?></title>
+    <?= lp_html_base() ?>
+    <?= lp_seo_meta() ?>
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">

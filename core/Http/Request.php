@@ -165,6 +165,13 @@ final class Request
         return $clone;
     }
 
+    public function withPath(string $path): self
+    {
+        $clone = clone $this;
+        $clone->path = self::normalizePath($path);
+        return $clone;
+    }
+
     /**
      * @return array<string,mixed>
      */

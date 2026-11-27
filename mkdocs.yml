@@ -158,6 +158,7 @@ nav:
     - Configuration: getting-started/configuration.md
     - v1.2.0 Upgrade: getting-started/upgrade-v1.2.0.md
     - v1.3.0 Upgrade: getting-started/upgrade-v1.3.0.md
+    - v1.4.0 Upgrade: getting-started/upgrade-v1.4.0.md
   - Setup:
     - Site Settings: setup/site-settings.md
     - Navigation Menu: setup/navigation.md
@@ -180,6 +181,10 @@ nav:
     - Services: plugins-dev/services.md
     - Routing: plugins-dev/routing.md
     - Content Types: plugins-dev/content-types.md
+    - Language URLs: plugins-dev/language-urls.md
+    - Plugin Market: plugins-dev/market.md
+    - Scheduled Jobs: plugins-dev/schedule.md
+    - Debug Panel: plugins-dev/debugging.md
     - Scaffold: plugins-dev/scaffold.md
     - Tracing: plugins-dev/tracing.md
     - Hooks Reference: plugins-dev/hooks-reference.md

@@ -25,4 +25,15 @@ return [
         // null = 根据 HTTPS 自动判断
         'secure' => null,
     ],
+    // v1.4.0 插件市场。endpoint 为空时市场页显示配置提示。
+    'market' => [
+        'endpoint' => '',
+        'cache_ttl' => 300,
+        // 市场安装默认关闭；确认 registry 可信后再打开。
+        'remote_install' => false,
+        // 允许下载插件的域名；为空时只允许 endpoint 自身的域名。
+        'allowed_hosts' => [],
+        // 仅本地开发：允许 http://127.0.0.1 的 registry 和下载地址。
+        'allow_http' => false,
+    ],
 ];

@@ -14,7 +14,9 @@ $stmt->execute([$slug]);
 $category = $stmt->fetch();
 if (!$category) {
     header("HTTP/1.0 404 Not Found");
-    echo '<!DOCTYPE html><html><head><title>' . __('category_not_found', 'projects') . '</title></head><body><p style="text-align:center;margin-top:4rem;">' . __('category_not_found', 'projects') . '</p></body></html>';
+    echo '<!DOCTYPE html><html><head><title>' . __('category_not_found', 'projects') . '</title>
+    <?= lp_html_base() ?>
+    <?= lp_seo_meta() ?></head><body><p style="text-align:center;margin-top:4rem;">' . __('category_not_found', 'projects') . '</p></body></html>';
     exit;
 }
 
@@ -31,6 +33,8 @@ $projects = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title><?= getFullTitle($catName) ?></title>
+    <?= lp_html_base() ?>
+    <?= lp_seo_meta() ?>
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="assets/css/index.css">

@@ -40,6 +40,8 @@ if ($currentSlug !== '') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title><?= getFullTitle($pageTitle) ?></title>
+    <?= lp_html_base() ?>
+    <?= lp_seo_meta() ?>
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -145,7 +147,7 @@ if ($currentSlug !== '') {
                                     <ul class="pagination">
                                         <?php if ($page > 1): ?>
                                             <li class="page-item">
-                                                <a class="page-link" href="?<?= http_build_query(array_merge($_GET, ['page' => $page - 1])) ?>">
+                                                <a class="page-link" href="<?= e(lp_url_with_params(['page' => $page - 1])) ?>">
                                                     <i class="fas fa-chevron-left"></i> <?= __('page_prev') ?>
                                                 </a>
                                             </li>
@@ -155,13 +157,13 @@ if ($currentSlug !== '') {
 
                                         <?php for ($p = 1; $p <= $totalPages; $p++): ?>
                                             <li class="page-item <?= $p === $page ? 'active' : '' ?>">
-                                                <a class="page-link" href="?<?= http_build_query(array_merge($_GET, ['page' => $p])) ?>"><?= $p ?></a>
+                                                <a class="page-link" href="<?= e(lp_url_with_params(['page' => $p])) ?>"><?= $p ?></a>
                                             </li>
                                         <?php endfor; ?>
 
                                         <?php if ($page < $totalPages): ?>
                                             <li class="page-item">
-                                                <a class="page-link" href="?<?= http_build_query(array_merge($_GET, ['page' => $page + 1])) ?>">
+                                                <a class="page-link" href="<?= e(lp_url_with_params(['page' => $page + 1])) ?>">
                                                     <?= __('page_next') ?> <i class="fas fa-chevron-right"></i>
                                                 </a>
                                             </li>

@@ -35,18 +35,21 @@ Loading is request-scoped. A plugin is not a persistent daemon: every request re
 
 The plugin system consists of the following components.
 
-### 2.1 `LabPress_Hooks` Class
+### 2.1 Hook Engine
 
-The `LabPress_Hooks` class is the foundation of the plugin system. It provides static methods for registering and triggering actions and filters.
+The hook engine is `LabPress\Hooks` in `core/Hooks.php`. New plugins should import it:
 
-Actions are executed at specific points during the request lifecycle. Filters modify data and return the modified value.
+```php
+use LabPress\Hooks;
 
-The class is defined in `includes/hooks.php` and maintains two static arrays:
+Hooks::addAction('init', function (): void {
+    // ...
+});
+```
 
-- `$actions` – stores action callbacks by hook name and priority.
-- `$filters` – stores filter callbacks by hook name and priority.
+`LabPress_Hooks` in `includes/hooks.php` remains a thin compatibility wrapper for plugins written before v1.2.0. It forwards every call to `LabPress\Hooks`, so existing plugins keep working without edits.
 
-Callbacks registered with higher priority values are executed later. All callbacks for the same priority are executed in the order they were registered.
+Actions run at specific points during the request lifecycle. Filters modify data and return the modified value. Callbacks with higher priority values run later; callbacks at the same priority run in registration order. The engine also records whether an action ran (`didAction`), exposes the current hook, and isolates callback exceptions so one plugin cannot take down the request.
 
 ### 2.2 `plugins` Directory
 

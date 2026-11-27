@@ -15,6 +15,8 @@ on:
       - 'examples/**'
       - 'languages/**'
       - 'tools/**'
+      - 'phpstan.neon'
+      - 'phpstan-bootstrap.php'
       - '.github/workflows/v1.4.0.yml'
   pull_request:
     paths:
@@ -29,6 +31,8 @@ on:
       - 'examples/**'
       - 'languages/**'
       - 'tools/**'
+      - 'phpstan.neon'
+      - 'phpstan-bootstrap.php'
 
 jobs:
   smoke:
@@ -81,6 +85,9 @@ jobs:
       - name: i18n coverage
         run: php tools/i18n-check.php
 
+      - name: Hooks documentation
+        run: php tools/generate-hooks-docs.php --check
+
       - name: Plugin manifests
         run: |
           php tools/lint-plugin.php plugins/footer-info --strict-version-sync --strict-php-header
@@ -107,15 +114,39 @@ jobs:
       - name: Content type tests
         run: php tests/content.php
 
+      - name: Scaffold tests
+        run: php tests/scaffold.php
+
+      - name: Market client tests
+        run: php tests/market.php
+
+      - name: Language URL tests
+        run: php tests/language-urls.php
+
+      - name: Schedule tests
+        run: php tests/schedule.php
+
+      - name: Static analysis (level 5)
+        run: |
+          curl -fsSL -o /tmp/phpstan.phar https://github.com/phpstan/phpstan/releases/download/1.12.7/phpstan.phar
+          php /tmp/phpstan.phar analyse -c phpstan.neon --no-progress
+
       - name: HTTP smoke
         run: |
-          php -S 127.0.0.1:8090 -t . > /tmp/php-server.log 2>&1 &
+          php -S 127.0.0.1:8090 router.php > /tmp/php-server.log 2>&1 &
           sleep 2
           curl -fsS -o /tmp/index.html -w 'index=%{http_code} size=%{size_download}\n' http://127.0.0.1:8090/index.php
+          curl -fsS -o /tmp/zh.html -w 'zh=%{http_code} size=%{size_download}\n' http://127.0.0.1:8090/zh/projects
+          curl -fsS -o /tmp/en.html -w 'en=%{http_code} size=%{size_download}\n' http://127.0.0.1:8090/en/projects
           curl -fsS -o /tmp/login.html -w 'login=%{http_code} size=%{size_download}\n' http://127.0.0.1:8090/admin/login.php
           curl -fsS -o /tmp/install.html -w 'install=%{http_code} size=%{size_download}\n' http://127.0.0.1:8090/install.php
           curl -fsS -o /dev/null -w 'echarts=%{http_code} size=%{size_download}\n' http://127.0.0.1:8090/admin/assets/js/echarts.min.js
           test -s /tmp/index.html
+          test -s /tmp/zh.html
+          test -s /tmp/en.html
           test -s /tmp/login.html
           test -s /tmp/install.html
           grep -q '已安装' /tmp/install.html
+          grep -q 'rel="canonical"' /tmp/zh.html
+          grep -q 'hreflang="en-US"' /tmp/zh.html
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8090/projects?lang=en_US')" = "301"

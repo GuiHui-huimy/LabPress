@@ -59,11 +59,202 @@ function lp_url_with_params(array $overrides = []) {
 }
 
 /**
- * 语言切换 URL：保留当前路径与查询串，只替换 lang
+ * 语言切换 URL：保留当前路径与查询串，改成 /{prefix}/... 形式。
  */
 function lp_url_for_lang($locale) {
-    return lp_url_with_params(['lang' => $locale]);
+    return lp_language_url((string)$locale, null, lp_query_without_lang());
 }
+
+/**
+ * Locale folder -> URL prefix. `zh_CN` becomes `zh`, `en_US` becomes `en`.
+ */
+function lp_locale_prefix(string $locale): string
+{
+    $locale = str_replace('-', '_', trim($locale));
+    $first = explode('_', $locale)[0] ?? '';
+    $prefix = strtolower((string)preg_replace('/[^A-Za-z0-9]/', '', $first));
+    return $prefix;
+}
+
+/**
+ * @return array<string,string> URL prefix => locale
+ */
+function lp_language_prefix_map(): array
+{
+    $map = [];
+    foreach (getAvailableLanguages() as $language) {
+        $locale = (string)($language['locale'] ?? '');
+        $prefix = (string)($language['url_prefix'] ?? lp_locale_prefix($locale));
+        if ($locale !== '' && $prefix !== '') {
+            $map[$prefix] = $locale;
+        }
+    }
+    return $map;
+}
+
+function lp_path_locale(): string
+{
+    return defined('LABPRESS_LOCALE_FROM_PATH') ? (string)LABPRESS_LOCALE_FROM_PATH : '';
+}
+
+function lp_current_prefix(): string
+{
+    return defined('LABPRESS_LANG_PREFIX') ? (string)LABPRESS_LANG_PREFIX : '';
+}
+
+function lp_current_path_without_prefix(): string
+{
+    $path = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
+    $base = class_exists(\LabPress\Routing\Router::class) ? \LabPress\Routing\Router::basePath() : '';
+    if ($base !== '' && ($path === $base || str_starts_with($path, $base . '/'))) {
+        $path = substr($path, strlen($base));
+    }
+    $prefix = lp_current_prefix();
+    if ($prefix !== '' && ($path === $prefix || str_starts_with($path, $prefix . '/'))) {
+        $path = substr($path, strlen($prefix));
+    }
+    return lp_normalize_front_path($path === '' ? '/' : $path);
+}
+
+function lp_normalize_front_path(string $path): string
+{
+    $path = '/' . ltrim($path, '/');
+    if ($path === '/index.php') {
+        return '/';
+    }
+    $frontPages = ['index', 'projects', 'project-detail', 'news', 'news-detail', 'publications', 'tools', 'tool-detail', 'category'];
+    if (preg_match('#^/([a-z0-9-]+)\.php$#', $path, $matches) && in_array($matches[1], $frontPages, true)) {
+        return $matches[1] === 'index' ? '/' : '/' . $matches[1];
+    }
+    if ($path !== '/' && str_ends_with($path, '/')) {
+        $path = rtrim($path, '/');
+    }
+    return $path;
+}
+
+/**
+ * @return array<string,mixed>
+ */
+function lp_query_without_lang(): array
+{
+    $query = [];
+    $qs = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_QUERY) ?? '');
+    if ($qs !== '') {
+        parse_str($qs, $query);
+    }
+    unset($query['lang']);
+    return $query;
+}
+
+/**
+ * @param array<string,mixed> $query
+ */
+function lp_language_url(string $locale, ?string $path = null, array $query = []): string
+{
+    $prefix = lp_locale_prefix($locale);
+    if ($prefix === '') {
+        return '/';
+    }
+    $path = $path ?? lp_current_path_without_prefix();
+    $path = lp_normalize_front_path($path);
+    $base = class_exists(\LabPress\Routing\Router::class) ? \LabPress\Routing\Router::basePath() : '';
+    $url = $base . '/' . $prefix . ($path === '/' ? '/' : '/' . ltrim($path, '/'));
+    $qs = http_build_query($query);
+    return $url . ($qs !== '' ? '?' . $qs : '');
+}
+
+function lp_current_locale_url(string $path = '/'): string
+{
+    return lp_language_url(getLocale(), $path, []);
+}
+
+/**
+ * Prefix an internal root-relative URL with the current language. Admin, API
+ * and static paths stay unprefixed.
+ */
+function lp_localized_url(string $url): string
+{
+    $url = trim($url);
+    if ($url === '' || str_starts_with($url, '#') || str_starts_with($url, '?')
+        || preg_match('#^(https?:)?//#i', $url) || str_starts_with($url, 'mailto:')) {
+        return $url;
+    }
+    $parts = parse_url($url);
+    if ($parts === false) {
+        return $url;
+    }
+    $path = (string)($parts['path'] ?? '/');
+    $base = class_exists(\LabPress\Routing\Router::class) ? \LabPress\Routing\Router::basePath() : '';
+    if ($base !== '' && ($path === $base || str_starts_with($path, $base . '/'))) {
+        $path = substr($path, strlen($base));
+        if ($path === '') {
+            $path = '/';
+        }
+    }
+    if (preg_match('#^/(admin|api|assets|images|uploads|storage|install)(/|$)#', $path)
+        || $path === '/router.php' || $path === '/bootstrap.php') {
+        return $url;
+    }
+    $first = explode('/', ltrim($path, '/'))[0] ?? '';
+    if ($first !== '' && array_key_exists($first, lp_language_prefix_map())) {
+        return $url;
+    }
+    $target = lp_language_url(getLocale(), $path === '' ? '/' : $path);
+    if (isset($parts['query']) && $parts['query'] !== '') {
+        $target .= '?' . $parts['query'];
+    }
+    if (isset($parts['fragment']) && $parts['fragment'] !== '') {
+        $target .= '#' . $parts['fragment'];
+    }
+    return $target;
+}
+
+function lp_html_base(): string
+{
+    $prefix = lp_current_prefix();
+    if ($prefix === '') {
+        return '';
+    }
+    $base = class_exists(\LabPress\Routing\Router::class) ? \LabPress\Routing\Router::basePath() : '';
+    return '<base href="' . e($base . $prefix . '/') . '">';
+}
+
+function lp_seo_meta(): string
+{
+    $languages = getAvailableLanguages();
+    if ($languages === []) {
+        return '';
+    }
+    $current = getLocale();
+    $path = lp_current_path_without_prefix();
+    $query = lp_query_without_lang();
+    $canonical = lp_language_url($current, $path, $query);
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = (string)($_SERVER['HTTP_HOST'] ?? 'localhost');
+    $absolute = $scheme . '://' . $host . $canonical;
+
+    $lines = [
+        '<link rel="canonical" href="' . e($absolute) . '">',
+        '<meta property="og:url" content="' . e($absolute) . '">',
+        '<meta property="og:locale" content="' . e($current) . '">',
+    ];
+    foreach ($languages as $language) {
+        $locale = (string)($language['locale'] ?? '');
+        if ($locale === '') {
+            continue;
+        }
+        $href = $scheme . '://' . $host . lp_language_url($locale, $path, $query);
+        $hreflang = str_replace('_', '-', $locale);
+        $lines[] = '<link rel="alternate" hreflang="' . e($hreflang) . '" href="' . e($href) . '">';
+    }
+    $default = (string)(\LabPress::config('language', 'zh_CN'));
+    if ($default !== '') {
+        $href = $scheme . '://' . $host . lp_language_url($default, $path, $query);
+        $lines[] = '<link rel="alternate" hreflang="x-default" href="' . e($href) . '">';
+    }
+    return implode("\n    ", $lines);
+}
+
 
 /**
  * 是否为写请求
@@ -556,6 +747,14 @@ function getLocale() {
     $availLocales = array_column($available, 'locale');
     $defaultLocale = LabPress::config('language', 'zh_CN');
 
+    // 路径前缀由 router.php 解析，优先级高于 Cookie。
+    if (defined('LABPRESS_LOCALE_FROM_PATH')) {
+        $pathLocale = (string)LABPRESS_LOCALE_FROM_PATH;
+        if (in_array($pathLocale, $availLocales, true)) {
+            return $pathLocale;
+        }
+    }
+
     // 后台不缓存：插件文件加载时可能提前调用 __()，此时 IS_ADMIN 尚未定义，
     // 不能用那次结果污染后续的 admin_locale 过滤器。
     if (defined('IS_ADMIN') || strpos($_SERVER['SCRIPT_NAME'] ?? '', '/admin/') !== false) {
@@ -643,6 +842,7 @@ function isUsingDefaultPassword($username) {
 //在此处上方修改
 //=================================================
 // 初始化插件系统
+require_once __DIR__ . '/schedule.php';
 loadPlugins();
 
 // 提前解析语言，保证 ?lang= 的 Cookie 在任何 HTML 输出之前写入

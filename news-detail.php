@@ -6,7 +6,9 @@ $id = (int)($_GET['id'] ?? 0);
 $news = getNewsById($id);
 if (!$news) {
     header("HTTP/1.0 404 Not Found");
-    echo '<!DOCTYPE html><html <?= lp_html_lang_attr() ?>><head><meta charset="UTF-8"><title>' . __('not_found_title', 'news') . '</title></head><body><p style="text-align:center;margin-top:4rem;">' . __('not_found_text', 'news') . '</p></body></html>';
+    echo '<!DOCTYPE html><html <?= lp_html_lang_attr() ?>><head><meta charset="UTF-8"><title>' . __('not_found_title', 'news') . '</title>
+    <?= lp_html_base() ?>
+    <?= lp_seo_meta() ?></head><body><p style="text-align:center;margin-top:4rem;">' . __('not_found_text', 'news') . '</p></body></html>';
     exit;
 }
 
@@ -27,6 +29,8 @@ $date       = date(__('date_format', 'news'), strtotime($news['date']));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title><?= getFullTitle($title) ?></title>
+    <?= lp_html_base() ?>
+    <?= lp_seo_meta() ?>
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">

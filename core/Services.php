@@ -79,6 +79,14 @@ final class Services
     }
 
     /**
+     * @return array<int,array{name:string,contract:string,default:?string,active:?string,active_provider:?string,providers:array<int,array{id:string,label:string,priority:int,owner:string}>}>
+     */
+    public static function inspect(): array
+    {
+        return self::container()->inspect();
+    }
+
+    /**
      * @param array{priority?:int,params?:array<int,mixed>,plugin?:string,contract?:string,id?:string} $options
      * @return array{priority?:int,params?:array<int,mixed>,plugin?:string,contract?:string,id?:string}
      */

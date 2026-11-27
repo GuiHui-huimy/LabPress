@@ -20,6 +20,8 @@ final class Translator
     private static array $chains = [];
     /** @var array<int,array<string,mixed>>|null */
     private static ?array $availableCache = null;
+    /** @var array{lookups:int,hits:int,misses:int,modules:array<string,array{lookups:int,hits:int,misses:int}>} */
+    private static array $stats = ['lookups' => 0, 'hits' => 0, 'misses' => 0, 'modules' => []];
 
     public static function get(string $key, string $module = 'common', ?string $locale = null): string
     {
@@ -32,13 +34,43 @@ final class Translator
             return $key;
         }
 
+        self::$stats['lookups']++;
+        self::$stats['modules'][$module]['lookups'] = (self::$stats['modules'][$module]['lookups'] ?? 0) + 1;
         foreach (self::chain($locale) as $candidate) {
             $value = self::lookup(self::catalog($candidate, $module), $key);
             if ($value !== null) {
+                self::$stats['hits']++;
+                self::$stats['modules'][$module]['hits'] = (self::$stats['modules'][$module]['hits'] ?? 0) + 1;
                 return $value;
             }
         }
+        self::$stats['misses']++;
+        self::$stats['modules'][$module]['misses'] = (self::$stats['modules'][$module]['misses'] ?? 0) + 1;
         return $key;
+    }
+
+    /**
+     * @return array{lookups:int,hits:int,misses:int,hit_rate:float,modules:array<string,array{lookups:int,hits:int,misses:int,hit_rate:float}>}
+     */
+    public static function stats(): array
+    {
+        $rate = static fn(int $lookups, int $hits): float => $lookups > 0 ? round($hits / $lookups * 100, 2) : 0.0;
+        $modules = [];
+        foreach (self::$stats['modules'] as $module => $values) {
+            $modules[$module] = [
+                'lookups' => (int)$values['lookups'],
+                'hits' => (int)($values['hits'] ?? 0),
+                'misses' => (int)($values['misses'] ?? 0),
+                'hit_rate' => $rate((int)$values['lookups'], (int)($values['hits'] ?? 0)),
+            ];
+        }
+        return [
+            'lookups' => self::$stats['lookups'],
+            'hits' => self::$stats['hits'],
+            'misses' => self::$stats['misses'],
+            'hit_rate' => $rate(self::$stats['lookups'], self::$stats['hits']),
+            'modules' => $modules,
+        ];
     }
 
     /**
@@ -79,6 +111,7 @@ final class Translator
         self::$metadata = [];
         self::$chains = [];
         self::$availableCache = null;
+        self::$stats = ['lookups' => 0, 'hits' => 0, 'misses' => 0, 'modules' => []];
     }
 
     /**

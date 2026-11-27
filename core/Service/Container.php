@@ -199,6 +199,37 @@ final class Container
         );
     }
 
+    /**
+     * Read-only snapshot for the debug panel.
+     *
+     * @return array<int,array{name:string,contract:string,default:?string,active:?string,active_provider:?string,providers:array<int,array{id:string,label:string,priority:int,owner:string}>}>
+     */
+    public function inspect(): array
+    {
+        $this->bootConfig();
+        $snapshot = [];
+        foreach ($this->definitions as $name => $definition) {
+            $providers = [];
+            foreach ($this->providers[$name] ?? [] as $provider) {
+                $providers[] = [
+                    'id' => (string)($provider['id'] ?? ''),
+                    'label' => (string)($provider['label'] ?? ''),
+                    'priority' => (int)($provider['priority'] ?? 0),
+                    'owner' => (string)($provider['owner'] ?? ''),
+                ];
+            }
+            $snapshot[] = [
+                'name' => $name,
+                'contract' => (string)$definition['contract'],
+                'default' => $definition['default'] ?? null,
+                'active' => isset($this->instances[$name]) ? get_debug_type($this->instances[$name]['object']) : null,
+                'active_provider' => isset($this->instances[$name]) ? (string)($this->instances[$name]['provider']['label'] ?? '') : null,
+                'providers' => $providers,
+            ];
+        }
+        return $snapshot;
+    }
+
     public function reset(): void
     {
         foreach (array_keys($this->instances) as $name) {

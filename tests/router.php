@@ -32,6 +32,17 @@ $check($reply->body() === 'Hello World (/hello/World)', 'route params are passed
 $check(Router::url('hello', ['name' => 'Jane Doe', 'ref' => 'mail']) === '/hello/Jane%20Doe?ref=mail', 'named route URL generation');
 $check(Router::url('hello', ['name' => 'Jane Doe', 'ref' => 'mail'], true) !== '', 'absolute route URL generation');
 
+Router::setLanguagePrefix('/en');
+$prefixed = Router::handle(Request::create('GET', '/en/hello/World'));
+$check($prefixed->status() === 200 && $prefixed->body() === 'Hello World (/hello/World)', 'language prefix matches route and strips handler path');
+$check(Router::url('hello', ['name' => 'Jane Doe']) === '/en/hello/Jane%20Doe', 'named route URL carries language prefix');
+Router::setLanguagePrefix('');
+Router::setBasePath('/sub');
+Router::setLanguagePrefix('/en');
+$check(Router::url('hello', ['name' => 'Jane Doe']) === '/sub/en/hello/Jane%20Doe', 'named route URL combines base path and language prefix');
+Router::setLanguagePrefix('');
+Router::setBasePath('');
+
 Router::get('/docs/{page?}', static fn(Request $r, array $p): Reply => Reply::html('Page:' . ($p['page'] ?? 'home')), ['name' => 'docs']);
 $check(Router::handle(Request::create('GET', '/docs'))->body() === 'Page:home', 'optional route segment omitted');
 $check(Router::handle(Request::create('GET', '/docs/intro'))->body() === 'Page:intro', 'optional route segment present');

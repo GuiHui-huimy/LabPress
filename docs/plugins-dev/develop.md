@@ -4,6 +4,9 @@ This chapter provides a step-by-step guide for creating a functional LabPress pl
 
 The chapter assumes that you have read the [Plugin System Introduction](intro.md) and are familiar with the hook mechanism and plugin lifecycle. If you have not yet reviewed that material, it is recommended that you do so first.
 
+!!! note "Hook API in v1.4.0"
+    Code samples below use the `LabPress_Hooks` compatibility wrapper. New v1.4.0 plugins should `use LabPress\Hooks;` and call `Hooks::addAction()` directly. Both names reach the same engine; the namespaced form exposes the full v1.2.0 API.
+
 ## 1. Overview
 
 Creating a LabPress plugin involves the following steps:

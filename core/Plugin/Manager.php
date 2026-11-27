@@ -142,6 +142,31 @@ final class Manager
         return self::$loaded;
     }
 
+    /**
+     * Read-only plugin state for the debug panel.
+     *
+     * @return array{loaded_order:array<int,string>,plugins:array<int,array<string,mixed>>,errors:array<string,string>}
+     */
+    public static function debugInfo(): array
+    {
+        $loadedOrder = array_keys(self::$loaded);
+        $hasPriority = self::hasColumns('plugins', ['priority']);
+        $sql = 'SELECT slug, name, version, status' . ($hasPriority ? ', priority' : '') . ' FROM plugins ORDER BY '
+            . ($hasPriority ? 'priority ASC, ' : '') . 'id ASC';
+        $rows = self::db()->query($sql)->fetchAll() ?: [];
+        $position = array_flip($loadedOrder);
+        foreach ($rows as &$row) {
+            $slug = (string)$row['slug'];
+            $row['loaded'] = self::$loaded[$slug] ?? false;
+            $row['load_position'] = $position[$slug] ?? null;
+            $row['error'] = self::$errors[$slug] ?? '';
+            $row['status'] = (int)($row['status'] ?? 0);
+            $row['priority'] = (int)($row['priority'] ?? 10);
+        }
+        unset($row);
+        return ['loaded_order' => $loadedOrder, 'plugins' => $rows, 'errors' => self::$errors];
+    }
+
     public static function load(string $slug): bool
     {
         if (isset(self::$loaded[$slug])) {
@@ -237,6 +262,7 @@ final class Manager
         \LabPress\Services::withdrawOwner($slug);
         \LabPress\Routing\Router::removeOwner($slug);
         \LabPress\Content\ContentTypes::removeOwner($slug);
+        \LabPress\Support\Schedule::removeOwner($slug);
         Hooks::doAction('plugin_deactivated', $slug);
         Logger::audit('plugin_deactivate', $slug, 'ok');
         return true;
@@ -252,6 +278,7 @@ final class Manager
         \LabPress\Services::withdrawOwner($slug);
         \LabPress\Routing\Router::removeOwner($slug);
         \LabPress\Content\ContentTypes::removeOwner($slug);
+        \LabPress\Support\Schedule::removeOwner($slug);
         Logger::audit('plugin_uninstall', $slug, 'ok');
         return true;
     }

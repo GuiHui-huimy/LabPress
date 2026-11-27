@@ -7,3 +7,6 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^ router.php [L,QSA]
 </IfModule>
+
+# Do not list directories if mod_autoindex is enabled.
+Options -Indexes

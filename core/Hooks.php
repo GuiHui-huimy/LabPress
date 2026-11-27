@@ -130,6 +130,55 @@ final class Hooks
         return $summary;
     }
 
+    /**
+     * Read-only registration snapshot for the debug panel.
+     *
+     * @return array{actions:array<string,array<int,array{priority:int,plugin:string,accepted:?int,callback:string}>>,filters:array<string,array<int,array{priority:int,plugin:string,accepted:?int,callback:string}>>,did:array<string,int>}
+     */
+    public static function inspect(): array
+    {
+        $snapshot = ['actions' => [], 'filters' => [], 'did' => self::$did];
+        foreach (['actions' => self::$actions, 'filters' => self::$filters] as $kind => $store) {
+            foreach ($store as $hook => $priorities) {
+                foreach ($priorities as $priority => $entries) {
+                    foreach ($entries as $entry) {
+                        $snapshot[$kind][$hook][] = [
+                            'priority' => (int)$priority,
+                            'plugin' => (string)($entry['plugin'] ?? ''),
+                            'accepted' => $entry['accepted'],
+                            'callback' => self::callbackLabel($entry['callback']),
+                        ];
+                    }
+                }
+            }
+        }
+        return $snapshot;
+    }
+
+    private static function callbackLabel(callable $callback): string
+    {
+        try {
+            if ($callback instanceof \Closure) {
+                $reflection = new \ReflectionFunction($callback);
+                $file = $reflection->getFileName();
+                return 'closure' . ($file !== false ? ' ' . basename($file) . ':' . $reflection->getStartLine() : '');
+            }
+            if (is_array($callback) && count($callback) === 2) {
+                $class = is_object($callback[0]) ? get_class($callback[0]) : (string)$callback[0];
+                return $class . '::' . (string)$callback[1];
+            }
+            if (is_string($callback)) {
+                return $callback;
+            }
+            if (is_object($callback)) {
+                return get_class($callback) . '::__invoke';
+            }
+        } catch (\Throwable) {
+            return 'callable';
+        }
+        return 'callable';
+    }
+
     public static function reset(): void
     {
         self::$actions = [];

@@ -1,0 +1,16 @@
+parameters:
+    level: 5
+    phpVersion: 80100
+    paths:
+        - core/Service
+        - core/Routing
+        - core/Content
+        - core/Support/Schedule.php
+        - core/Support/Backup.php
+        - core/Plugin/MarketClient.php
+    scanDirectories:
+        - core
+        - includes
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+    treatPhpDocTypesAsCertain: false

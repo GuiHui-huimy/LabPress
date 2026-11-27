@@ -4,7 +4,7 @@ All notable changes to LabPress are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions are ordered from newest to oldest.
 
-## [Unreleased]
+## [1.4.0] - 2026-11-27
 
 ### Added
 
@@ -22,6 +22,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `examples/example-notes` reference plugin: activation table/seed, admin page, `/notes`, `/notes/{id}`, `/api/v1/notes`, `per_page` setting, and translations.
 - `tests/services.php`, `tests/router.php`, `tests/content.php` coverage for the new extension points.
 - `__()` now resolves through the `i18n` service, so a plugin or site config can replace the translation engine.
+- Plugin scaffold (`bin/make-plugin.php`) with optional ContentTypes declaration and generated manifest, routes, settings page, README and locale catalogs; `tests/scaffold.php` covers the generated package.
+- `tools/generate-hooks-docs.php` and `docs/plugins-dev/hooks-index.md` provide a generated inventory of literal action/filter names.
+- Server-rendered plugin market (`MarketClient` + `?view=plugins-market`): cached registry, core/PHP compatibility preflight, allow-listed HTTPS downloads, sha256 verification, and a POST-only install form that re-resolves the slug server-side.
+- `market` deployment settings in `storage/config/site.example.php`; remote installation stays disabled by default.
+- `tests/market.php` coverage for market compatibility states, checksum rejection and endpoint errors.
+- Language URL policy (`/zh/...`, `/en/...`) with path locale priority, prefixed static assets, 301 for legacy `?lang=` and pretty root paths, query-preserving switcher, `hreflang`, canonical, `og:locale` and `x-default`.
+- File-backed `Schedule` with `backup`, `cache_warm` and `market_check` jobs, CLI runner and an admin status/run page.
+- Admin debug panel (`?view=debug`) showing plugin load order, hook owners, service providers, approximate SQL count and per-module translation hit rates.
+- `phpstan.neon` (level 5) scoped to the v1.4 extension classes, plus `tests/language-urls.php` and `tests/schedule.php`.
 
 ## [1.3.0] - 2026-11-27
 

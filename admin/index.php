@@ -58,6 +58,8 @@ $menu = [
         ]
     ],
     'traces' => ['title' => __('trace_log', 'admin'), 'perm' => 'all'],
+    'debug' => ['title' => __('debug_panel', 'admin'), 'perm' => 'all'],
+    'schedule' => ['title' => __('schedule_title', 'admin'), 'perm' => 'all'],
 ];
 
 // 合并插件注册的菜单

@@ -147,7 +147,7 @@ final class ContentTypes
     }
 
     /**
-     * @param array<string,mixed> $input
+     * @param array<int|string,mixed> $input
      * @return array<string,array<string,mixed>>
      */
     private static function normalizeFields(array $input): array

@@ -8,6 +8,7 @@
  */
 
 use LabPress\Content\ContentRepository;
+use LabPress\Hooks;
 use LabPress\Content\ContentTypes;
 use LabPress\Http\Reply;
 use LabPress\Http\Request;
@@ -68,7 +69,7 @@ function example_notes_install(): void
     }
 }
 
-\LabPress_Hooks::addAction('plugin_activation', static function ($slug): void {
+Hooks::addAction('plugin_activation', static function ($slug): void {
     if (strtolower((string)$slug) === 'example-notes') {
         example_notes_install();
     }
@@ -79,8 +80,6 @@ function example_notes_install(): void
  */
 function example_notes_page(string $title, string $main): Reply
 {
-    $base = Router::basePath();
-    $baseHref = ($base === '' ? '/' : $base . '/');
     ob_start();
     include LABPRESS_ROOT . '/includes/header.php';
     $header = (string)ob_get_clean();
@@ -89,13 +88,14 @@ function example_notes_page(string $title, string $main): Reply
     $footer = (string)ob_get_clean();
 
     ob_start();
-    \LabPress_Hooks::doAction('before_head_end');
+    Hooks::doAction('before_head_end');
     $headEnd = (string)ob_get_clean();
 
     $html = '<!DOCTYPE html><html ' . lp_html_lang_attr() . '><head><meta charset="UTF-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
-        . '<base href="' . e($baseHref) . '">'
+        . lp_html_base()
         . '<title>' . e($title) . ' - ' . e((string)\LabPress::config('site_name', 'LabPress')) . '</title>'
+        . lp_seo_meta()
         . '<link rel="stylesheet" href="assets/fontawesome/css/all.min.css">'
         . '<link rel="stylesheet" href="assets/css/header.css">'
         . '<style>
@@ -185,7 +185,7 @@ Router::get('/api/v1/notes', static function (Request $request): Reply {
     ]);
 }, ['name' => 'notes.api', 'api' => true]);
 
-\LabPress_Hooks::addAction('plugin_uninstalled', static function ($slug): void {
+Hooks::addAction('plugin_uninstalled', static function ($slug): void {
     if (strtolower((string)$slug) === 'example-notes' && class_exists(\LabPress\Support\Logger::class)) {
         \LabPress\Support\Logger::info('example-notes uninstalled; demo table retained', ['plugin' => 'example-notes']);
     }
