@@ -2,6 +2,8 @@
 
 This chapter provides a reference for the actions and filters exposed by the LabPress core. It is intended for plugin developers who need to know where they can attach custom behavior or modify data.
 
+For the complete machine-generated list, including file and line locations, see [Hook Index](hooks-index.md).
+
 The list is based on the current LabPress codebase and covers the main hooks used by the core and the included plugins. Hooks are organized by category: global lifecycle, frontend rendering, content rendering, list loops, admin panel, plugin lifecycle, and translation.
 
 Each entry includes:

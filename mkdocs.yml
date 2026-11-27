@@ -180,8 +180,10 @@ nav:
     - Services: plugins-dev/services.md
     - Routing: plugins-dev/routing.md
     - Content Types: plugins-dev/content-types.md
+    - Scaffold: plugins-dev/scaffold.md
     - Tracing: plugins-dev/tracing.md
     - Hooks Reference: plugins-dev/hooks-reference.md
+    - Hook Index: plugins-dev/hooks-index.md
     - Examples: plugins-dev/examples.md
   - Reference:
     - API: reference/api.md
