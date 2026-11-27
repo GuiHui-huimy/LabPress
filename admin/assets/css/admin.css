@@ -593,6 +593,17 @@ table td { word-break: break-word; }
 .badge-warning { background: #fdf4e8; color: var(--c-amber); border-color: #f2e2c8; }
 .badge-secondary { background: #f1f1f1; color: #666; border-color: #e2e2e2; }
 
+.trace-context {
+    display: inline-block;
+    max-width: 420px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    font-size: 11px;
+    color: #666;
+}
+
 /* ==================================================================
    ALERTS
    ================================================================== */

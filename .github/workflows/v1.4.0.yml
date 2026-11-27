@@ -99,6 +99,9 @@ jobs:
       - name: Router tests
         run: php tests/router.php
 
+      - name: Trace tests
+        run: php tests/trace.php
+
       - name: HTTP smoke
         run: |
           php -S 127.0.0.1:8090 -t . > /tmp/php-server.log 2>&1 &

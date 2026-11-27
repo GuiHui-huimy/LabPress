@@ -213,6 +213,9 @@ set_error_handler(static function (int $severity, string $message, string $file,
     \LabPress\Assets::renderScripts(true);
 }, 20);
 
+// v1.4.0：每请求一条 append-only trace（CLI 不写 request 事件）。
+\LabPress\Support\Trace::start();
+
 if (PHP_SAPI === 'cli' && !defined('LABPRESS_CLI_BOOTSTRAP')) {
     define('LABPRESS_CLI_BOOTSTRAP', true);
 }

@@ -24,6 +24,7 @@ final class Router
     private static array $options = [];
     private static int $counter = 0;
     private static string $basePath = '';
+    private static ?Route $current = null;
 
     /**
      * @param array<int,string>|string $methods
@@ -107,6 +108,7 @@ final class Router
 
     public static function handle(Request $request): Reply
     {
+        self::$current = null;
         $allowed = [];
         foreach (self::$routes as $route) {
             $params = $route->match($request->path());
@@ -121,6 +123,7 @@ final class Router
                 }
                 continue;
             }
+            self::$current = $route;
             $reply = self::invoke($route, $request->withParams($params), $params);
             if ($request->method() === 'HEAD') {
                 $reply = $reply->withBody('');
@@ -235,6 +238,11 @@ final class Router
         return null;
     }
 
+    public static function current(): ?Route
+    {
+        return self::$current;
+    }
+
     /**
      * @return array<int,Route>
      */
@@ -272,6 +280,7 @@ final class Router
         self::$options = [];
         self::$counter = 0;
         self::$basePath = '';
+        self::$current = null;
     }
 
     private static function notFound(Request $request): Reply

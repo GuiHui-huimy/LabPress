@@ -57,6 +57,7 @@ $menu = [
             'plugins-market' => ['title' => __('plugins_market', 'admin'), 'perm' => 'all'],
         ]
     ],
+    'traces' => ['title' => __('trace_log', 'admin'), 'perm' => 'all'],
 ];
 
 // 合并插件注册的菜单
