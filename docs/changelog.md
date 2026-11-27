@@ -4,6 +4,17 @@ All notable changes to LabPress are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions are ordered from newest to oldest.
 
+## [Unreleased]
+
+### Added
+
+- v1.4.0 service container (`LabPress\Services` + `core/Service/Container.php`) with lazy providers, priorities, explicit replacement, owner withdrawal, and teardown.
+- Contracts `I18nInterface`, `MediaInterface`, `SearchInterface`; defaults `CoreI18n`, `CoreMedia`, `CoreSearch`.
+- `storage/config/services.example.php` for hosting-level service overrides.
+- Manifest v2 `services.provides` / `services.replaces` declarations and schema validation.
+- `tests/services.php` coverage for defaults, priority, factories, contracts, replacement, withdrawal, and manifest parsing.
+- `__()` now resolves through the `i18n` service, so a plugin or site config can replace the translation engine.
+
 ## [1.3.0] - 2026-11-27
 
 LabPress 1.3.0 is the plugin-contract and i18n release. It establishes a stable manifest/install/settings/dependency contract for plugins, introduces an entity-based translation store and translation workbench, and rewrites both official plugins for the new APIs.

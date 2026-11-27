@@ -35,6 +35,21 @@ The required fields are `slug`, `name`, `version`, `description`, `author`, and 
 
 `Manager::activate()` checks `requires.core`, `requires.php`, `requires.plugins`, and `conflicts` before loading the plugin. Direct dependencies must already be active; the admin activates them in order. The version constraint forms currently supported are `*`, exact versions, `>=`, `<=`, `>`, `<`, `=`, `^`, `~`, wildcard `1.2.*`, and `||` alternatives.
 
+## Services
+
+v1.4.0 manifests may declare which replaceable services a plugin provides or intends to replace:
+
+```json
+{
+  "services": {
+    "provides": ["search"],
+    "replaces": []
+  }
+}
+```
+
+Declarations are metadata for review and compatibility checks; the actual provider is registered during plugin boot with `Services::provide()`. The service name must match the kernel definition (`i18n`, `media`, or `search` for built-ins) or include a `contract` option when providing a new extension service. See [Services](services.md).
+
 ## Settings schema
 
 `plugin.json` can declare settings fields. The core renders the page and stores values in `plugins.settings_json`; a plugin can also call `LabPress::registerSettings()` when it needs a custom schema.

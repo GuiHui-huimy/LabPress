@@ -592,9 +592,11 @@ function getLocale() {
  * @return string
  */
 function __($key, $module = 'common') {
-    $locale = getLocale();
-    $value = \LabPress\I18n\Translator::get((string)$key, (string)$module, $locale);
-    return LabPress_Hooks::applyFilters('translate', $value, $key, $locale, $module);
+    $service = \LabPress\Services::get('i18n');
+    if ($service instanceof \LabPress\Contracts\I18nInterface) {
+        return $service->translate((string)$key, (string)$module);
+    }
+    return (string)$key;
 }
 
 /**

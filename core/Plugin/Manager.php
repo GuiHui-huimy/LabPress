@@ -234,6 +234,7 @@ final class Manager
         // 如果当前请求已加载该插件，生命周期回调已注册；先通知，再改状态。
         Hooks::doActionForPlugin('plugin_deactivation', $slug, $slug);
         self::db()->prepare('UPDATE plugins SET status = 0 WHERE slug = ?')->execute([$slug]);
+        \LabPress\Services::withdrawOwner($slug);
         Hooks::doAction('plugin_deactivated', $slug);
         Logger::audit('plugin_deactivate', $slug, 'ok');
         return true;
@@ -246,6 +247,7 @@ final class Manager
             return false;
         }
         Hooks::doActionForPlugin('plugin_uninstalled', $slug, $slug);
+        \LabPress\Services::withdrawOwner($slug);
         Logger::audit('plugin_uninstall', $slug, 'ok');
         return true;
     }

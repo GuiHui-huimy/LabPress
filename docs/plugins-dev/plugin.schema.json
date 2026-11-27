@@ -62,6 +62,26 @@
       "type": "array",
       "items": {"type": "string"}
     },
+    "services": {
+      "type": "object",
+      "properties": {
+        "provides": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+          }
+        },
+        "replaces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "settings": {
       "type": "array",
       "items": {

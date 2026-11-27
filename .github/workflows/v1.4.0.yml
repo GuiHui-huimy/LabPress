@@ -1,4 +1,4 @@
-name: v1.3.0 smoke
+name: v1.4.0 smoke
 
 on:
   push:
@@ -14,7 +14,7 @@ on:
       - 'plugins/**'
       - 'languages/**'
       - 'tools/**'
-      - '.github/workflows/v1.3.0.yml'
+      - '.github/workflows/v1.4.0.yml'
   pull_request:
     paths:
       - 'core/**'
@@ -92,6 +92,9 @@ jobs:
 
       - name: Smoke tests
         run: php tests/smoke.php
+
+      - name: Service container tests
+        run: php tests/services.php
 
       - name: HTTP smoke
         run: |

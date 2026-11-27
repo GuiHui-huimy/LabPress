@@ -86,6 +86,7 @@ final class Manifest
         $conflicts = is_array($input['conflicts'] ?? null) ? array_values($input['conflicts']) : [];
         $settings = is_array($input['settings'] ?? null) ? array_values($input['settings']) : [];
         $adminPages = is_array($input['admin_pages'] ?? null) ? array_values($input['admin_pages']) : [];
+        $services = is_array($input['services'] ?? null) ? $input['services'] : [];
 
         return [
             'schema_version' => $legacy ? self::LEGACY_SCHEMA_VERSION : self::SCHEMA_VERSION,
@@ -104,6 +105,10 @@ final class Manifest
             'conflicts' => array_values(array_filter(array_map('strval', $conflicts), static fn(string $v): bool => $v !== '')),
             'settings' => $settings,
             'admin_pages' => $adminPages,
+            'services' => [
+                'provides' => array_values(array_filter(array_map('strval', (array)($services['provides'] ?? [])), static fn(string $v): bool => $v !== '')),
+                'replaces' => array_values(array_filter(array_map('strval', (array)($services['replaces'] ?? [])), static fn(string $v): bool => $v !== '')),
+            ],
             'legacy' => $legacy,
         ];
     }
@@ -178,6 +183,20 @@ final class Manifest
             foreach ($manifest[$key] as $value) {
                 if (!is_string($value) || $value === '') {
                     $errors[] = $key . ' 不能包含空值。';
+                    break;
+                }
+            }
+        }
+
+        $services = is_array($manifest['services'] ?? null) ? $manifest['services'] : [];
+        foreach (['provides', 'replaces'] as $key) {
+            if (!is_array($services[$key] ?? null)) {
+                $errors[] = 'services.' . $key . ' 必须是数组。';
+                continue;
+            }
+            foreach ($services[$key] as $value) {
+                if (!is_string($value) || !preg_match('/^[a-z][a-z0-9_.-]{1,63}$/', $value)) {
+                    $errors[] = 'services.' . $key . ' 的服务名格式不正确。';
                     break;
                 }
             }
