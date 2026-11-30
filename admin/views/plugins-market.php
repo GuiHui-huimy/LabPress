@@ -41,7 +41,7 @@ $reasonLabel = static function (string $reason): string {
     <div class="card-header">
         <div>
             <h3><?= __('plugin_market_title', 'admin') ?></h3>
-            <div class="card-sub"><?= e($endpoint !== '' ? $endpoint : __('plugin_market_endpoint_empty', 'admin')) ?></div>
+            <div class="card-sub"><?= e($endpoint) ?></div>
         </div>
         <div style="display:flex;gap:8px;">
             <a class="btn btn-secondary" href="?view=plugins-market&refresh=1"><?= __('plugin_market_refresh', 'admin') ?></a>
@@ -55,9 +55,7 @@ $reasonLabel = static function (string $reason): string {
         <?php if ($error !== ''): ?>
             <p class="p-3" style="color:var(--c-wine);"><?= e($error) ?></p>
         <?php endif; ?>
-        <?php if ($endpoint === ''): ?>
-            <p class="p-4"><?= e(__('plugin_market_configure', 'admin')) ?></p>
-        <?php elseif (empty($market['ok'])): ?>
+        <?php if (empty($market['ok'])): ?>
             <p class="p-4" style="color:var(--c-wine);"><?= e(__('plugin_market_unavailable', 'admin')) ?> (<?= e((string)($market['error'] ?? 'unknown')) ?>)</p>
         <?php else: ?>
             <?php if (!empty($market['stale'])): ?>

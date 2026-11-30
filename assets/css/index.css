@@ -1049,3 +1049,62 @@
             transform: translateY(-2px);
             box-shadow: var(--shadow-hover);
         }
+/* ===== v1.4.1 前台细节打磨（仅视觉与可访问性，不改变结构） ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+img {
+    max-width: 100%;
+}
+
+section[id] {
+    scroll-margin-top: 88px;
+}
+
+.section-title {
+    letter-spacing: -.015em;
+    line-height: 1.25;
+}
+
+.section-subtitle {
+    line-height: 1.75;
+}
+
+.stat-item {
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-2px);
+    border-color: #dcd0d0;
+    box-shadow: var(--shadow-sm);
+}
+
+.publication-item {
+    padding: 1.35rem 0;
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid rgba(254, 0, 0, .45);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -81,6 +81,8 @@ jobs:
             | xargs -0 -n1 php -l
           php -l install.php
           php -l admin/views/dashboard.php
+          php -l admin/views/system-update.php
+          php -l admin/system-update.php
 
       - name: i18n coverage
         run: php tools/i18n-check.php
@@ -119,6 +121,9 @@ jobs:
 
       - name: Market client tests
         run: php tests/market.php
+
+      - name: Update manager tests
+        run: php tests/update.php
 
       - name: Language URL tests
         run: php tests/language-urls.php

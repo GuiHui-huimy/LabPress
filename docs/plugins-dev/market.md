@@ -1,27 +1,26 @@
 # Plugin Market
 
-v1.4.0 turns the placeholder market page into a server-rendered client with a compatibility preflight and a checksum-verified install path.
+v1.4.1 keeps the server-rendered market page, compatibility preflight, and checksum-verified install path from v1.4.0, with the registry endpoint now built into the core.
 
 ## Configuration
 
-Market settings are deployment config, not site content. Add them to `storage/config/site.php`:
+The registry endpoint is built into the core (`LabPress\Plugin\MarketClient::DEFAULT_ENDPOINT`). It is deliberately not a site setting, so an operator cannot accidentally point the admin market at an arbitrary host. A branded/official deployment changes that one constant in code.
+
+Only runtime limits remain configurable in `storage/config/site.php`:
 
 ```php
 return [
     // ...
     'market' => [
-        'endpoint' => 'https://market.example.com/api/plugins.json',
         'cache_ttl' => 300,
         'remote_install' => true,
-        'allowed_hosts' => ['market.example.com', '*.cdn.example.com'],
+        'allowed_hosts' => ['*.cdn.example.com'],
         'allow_http' => false,
     ],
 ];
 ```
 
-`endpoint` is trusted deployment configuration. An empty endpoint shows a configuration hint instead of a broken page. `remote_install` is deliberately off by default; turning it on allows the install button to call the package installer.
-
-`allowed_hosts` limits package download hosts. When it is empty, only the endpoint host is allowed. `allow_http` is for local development only and is accepted exclusively for `127.0.0.1`, `localhost` and `::1`.
+`remote_install` is deliberately off by default; turning it on allows the install button to call the package installer. `allowed_hosts` limits package download hosts. When it is empty, only the built-in endpoint host is allowed. `allow_http` is for local development only and is accepted exclusively for `127.0.0.1`, `localhost` and `::1`.
 
 ## Registry format
 
@@ -57,7 +56,7 @@ Failures are returned as stable codes such as `sha256_mismatch`, `host_not_allow
 
 ## Security boundaries
 
-- The registry endpoint is an administrator-controlled value; package URLs are not arbitrary user input.
+- The registry endpoint is a core constant, not administrator input; package URLs are resolved server-side.
 - Package downloads require HTTPS, no URL credentials, an allow-listed host, a public resolved IP, and an exact checksum match.
 - The installer still performs its own ZIP entry, path traversal, size, extension and single-root checks.
 - Market installation never activates a plugin automatically.

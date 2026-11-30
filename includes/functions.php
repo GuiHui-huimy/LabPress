@@ -66,6 +66,33 @@ function lp_url_for_lang($locale) {
 }
 
 /**
+ * 后台语言切换 URL：保留当前后台路径与查询串，只把 lang 参数换掉。
+ * 后台不使用语言前缀，避免 /zh/admin/... 这类地址进入前台 router。
+ */
+function lp_admin_url_for_lang(string $locale): string
+{
+    $path = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/admin/index.php'), PHP_URL_PATH) ?: '/admin/index.php');
+    $base = class_exists(\LabPress\Routing\Router::class) ? \LabPress\Routing\Router::basePath() : '';
+    if ($base !== '' && ($path === $base || str_starts_with($path, $base . '/'))) {
+        $path = substr($path, strlen($base));
+        if ($path === '') {
+            $path = '/admin/index.php';
+        }
+    }
+    $prefix = lp_current_prefix();
+    if ($prefix !== '' && ($path === $prefix . '/admin' || str_starts_with($path, $prefix . '/admin/'))) {
+        $path = substr($path, strlen($prefix));
+    }
+    if (!preg_match('#^/admin(/|$)#', $path)) {
+        $path = '/admin/index.php';
+    }
+    $query = $_GET;
+    unset($query['lang']);
+    $query['lang'] = $locale;
+    return $path . '?' . http_build_query($query);
+}
+
+/**
  * Locale folder -> URL prefix. `zh_CN` becomes `zh`, `en_US` becomes `en`.
  */
 function lp_locale_prefix(string $locale): string

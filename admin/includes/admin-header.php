@@ -6,17 +6,32 @@ if (!isset($view)) $view = 'dashboard';
 // 读取站点名称
 $siteName = LabPress::config('site_name', 'HUI-MY.LAB');
 
-// 菜单图标（Font Awesome 5/6 通用名称）
+// 菜单图标（Font Awesome 6 Free，全部使用实心/线条语义图标，不用默认圆圈）
 $lpMenuIcons = [
-    'dashboard'    => 'fa-tachometer-alt',
-    'publications' => 'fa-book',
+    'dashboard'    => 'fa-gauge-high',
+    'publications' => 'fa-book-open',
     'slides'       => 'fa-images',
-    'tools'        => 'fa-tools',
-    'projects'     => 'fa-project-diagram',
+    'tools'        => 'fa-screwdriver-wrench',
+    'projects'     => 'fa-diagram-project',
     'news'         => 'fa-newspaper',
     'users'        => 'fa-users',
-    'settings'     => 'fa-cog',
-    'plugins'      => 'fa-plug',
+    'settings'     => 'fa-sliders',
+    'plugins'      => 'fa-puzzle-piece',
+    'traces'       => 'fa-route',
+    'debug'        => 'fa-bug',
+    'schedule'     => 'fa-clock',
+    'system-update'=> 'fa-cloud-arrow-down',
+    // 子菜单
+    'tool-list'          => 'fa-list-check',
+    'tool-detail'        => 'fa-file-lines',
+    'tool-versions'      => 'fa-code-branch',
+    'project-categories' => 'fa-tags',
+    'projects-list'      => 'fa-diagram-project',
+    'site-config'        => 'fa-gear',
+    'nav-menus'          => 'fa-bars-staggered',
+    'plugins-list'       => 'fa-plug',
+    'plugins-install'    => 'fa-file-arrow-up',
+    'plugins-market'     => 'fa-store',
 ];
 ?>
 <aside class="admin-sidebar">
@@ -47,7 +62,7 @@ $lpMenuIcons = [
                     }
                 }
             }
-            $icon = $lpMenuIcons[$key] ?? 'fa-circle-notch';
+            $icon = $lpMenuIcons[$key] ?? 'fa-puzzle-piece';
             ?>
             <?php if ($hasChildren): ?>
                 <!-- 父级菜单项（可折叠） -->
@@ -64,10 +79,12 @@ $lpMenuIcons = [
                         $childPerm = $child['perm'] ?? null;
                         if ($childPerm !== null && !hasPermission($childPerm)) continue;
                         $childView = $child['view'] ?? $childKey;
+                        $childIcon = $lpMenuIcons[$childKey] ?? ($lpMenuIcons[$childView] ?? 'fa-angle-right');
                         $activeClass = ($view === $childView) ? ' active' : '';
                         ?>
                         <a href="?view=<?= e($childView) ?>" class="nav-item sub-item<?= $activeClass ?>">
-                            <?= e($child['title']) ?>
+                            <i class="fas <?= e($childIcon) ?>"></i>
+                            <span><?= e($child['title']) ?></span>
                         </a>
                     <?php endforeach; ?>
                 </div>

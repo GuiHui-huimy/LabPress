@@ -15,7 +15,20 @@ define('LABPRESS_BOOTSTRAPPED', true);
 define('LABPRESS_ROOT', dirname(__DIR__));
 define('LABPRESS_STORAGE', LABPRESS_ROOT . '/storage');
 if (!defined('LABPRESS_VERSION')) {
-    define('LABPRESS_VERSION', '1.4.0');
+    define('LABPRESS_VERSION', '1.4.1');
+}
+
+// 更新期间前台返回 503；后台仍然可用，便于查看进度/清理锁。
+if (PHP_SAPI !== 'cli' && is_file(LABPRESS_STORAGE . '/update.lock')) {
+    $lpRequestPath = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
+    if (!preg_match('#/admin(?:/|$)#', $lpRequestPath)) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<!doctype html><meta charset="utf-8"><title>LabPress is updating</title>'
+            . '<h1>LabPress is updating</h1><p>Please retry in a minute.</p>';
+        exit;
+    }
 }
 
 spl_autoload_register(static function (string $class): void {

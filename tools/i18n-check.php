@@ -9,7 +9,7 @@ declare(strict_types=1);
  */
 
 $root = dirname(__DIR__);
-$locales = ['zh_CN', 'en_US', 'ja_JP'];
+$locales = ['zh_CN', 'en_US'];
 $coreModules = ['common', 'admin', 'index', 'news', 'projects', 'publications', 'footer'];
 $keys = [];
 $missing = [];
@@ -86,9 +86,6 @@ foreach ($locales as $locale) {
 foreach ($keys as $module => $moduleKeys) {
     foreach ($moduleKeys as $key => $_) {
         foreach ($locales as $locale) {
-            if ($locale === 'ja_JP' && !isset($catalogs[$module][$locale])) {
-                continue; // ja_JP uses the en_US fallback until a full catalog lands.
-            }
             $catalogKey = str_starts_with($module, 'plugin:')
                 ? $module . '|' . (explode(':', $module, 3)[2] ?? 'plugin')
                 : $module;

@@ -68,3 +68,9 @@ __pycache__/
 /storage/install.lock
 /storage/install-rate.json
 /storage/logs/*.log
+
+# v1.4.1 updater runtime files
+/storage/cache/*
+/storage/backups/*
+/storage/update.lock
+/storage/update-status.json

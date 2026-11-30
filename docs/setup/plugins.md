@@ -242,11 +242,11 @@ The `plugin_uninstalled` hook is important because it gives plugins the opportun
 
 ## 10. Plugin Marketplace
 
-The **Plugins > Plugin Market** page is a placeholder for a future official plugin marketplace. The current implementation includes a frontend view that loads a remote API endpoint and displays available plugins.
+The **Plugins > Plugin Market** page is a server-rendered client. The registry endpoint is built into the core (`MarketClient::DEFAULT_ENDPOINT`); operators do not configure it in `storage/config/site.php`.
 
-The marketplace page uses the JavaScript file `admin/assets/js/plugins-market.js`. It attempts to fetch a list of plugins from a remote URL. If the marketplace API is unavailable, the page shows a message indicating that the market cannot be accessed.
+The page shows the official endpoint, compatibility state for each package, and an install button when `market.remote_install` is enabled. Remote installation remains disabled by default; package downloads are HTTPS-only, host-allowlisted, capped at 20MB, and verified against the registry SHA-256 before the installer sees the ZIP.
 
-The remote installation endpoint `api/plugin-install-from-url.php` is available but disabled by default. Enable it explicitly and restrict the hosts that may serve packages:
+The legacy `api/plugin-install-from-url.php` endpoint is also disabled by default. Enable it explicitly and restrict the hosts that may serve packages:
 
 ```php
 LabPress::setConfig('plugin_remote_install_enabled', '1');

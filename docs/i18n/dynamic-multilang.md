@@ -126,5 +126,5 @@ When a locale has no plugin file, the core falls back through the language famil
 
 - Activate the plugin only when the site actually serves more than one content language.
 - Run `php bin/migrate.php up` before opening the workbench.
-- Use `?lang=en_US` / `?lang=ja_JP` to verify the admin locale switch.
-- Confirm the three-language pages contain no literal `ml_` keys.
+- Use `?lang=en_US` to verify the admin locale switch.
+- Confirm the bilingual pages contain no literal `ml_` keys.

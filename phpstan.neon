@@ -8,6 +8,7 @@ parameters:
         - core/Support/Schedule.php
         - core/Support/Backup.php
         - core/Plugin/MarketClient.php
+        - core/Update
     scanDirectories:
         - core
         - includes

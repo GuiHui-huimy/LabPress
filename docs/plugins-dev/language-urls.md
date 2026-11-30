@@ -8,7 +8,6 @@ v1.4.0 gives every public page a stable language prefix while keeping the old en
 |---|---|---|
 | `zh_CN` | `/zh` | `/zh/projects` |
 | `en_US` | `/en` | `/en/projects` |
-| `ja_JP` | `/ja` | `/ja/projects` |
 
 Prefixes are derived from the locale folder name: the part before `_` becomes the URL segment. A locale metadata file can override this with an optional `url_prefix` field.
 

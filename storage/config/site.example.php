@@ -25,9 +25,8 @@ return [
         // null = 根据 HTTPS 自动判断
         'secure' => null,
     ],
-    // v1.4.0 插件市场。endpoint 为空时市场页显示配置提示。
+    // v1.4.0 插件市场。清单地址由核心内置，不在此处配置。
     'market' => [
-        'endpoint' => '',
         'cache_ttl' => 300,
         // 市场安装默认关闭；确认 registry 可信后再打开。
         'remote_install' => false,

@@ -80,10 +80,11 @@ $payload = [
 ];
 
 file_put_contents($cacheFile, json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-Config::set('market.endpoint', 'https://market.example/registry.json');
 Config::set('market.cache_ttl', 86400);
 Config::set('market.remote_install', true);
 Config::set('market.allow_http', false);
+
+$check(MarketClient::endpoint() === MarketClient::DEFAULT_ENDPOINT, 'market uses the built-in official endpoint');
 
 $result = MarketClient::items(false);
 $check($result['ok'], 'market items load from cache');
@@ -106,11 +107,6 @@ foreach ($result['items'] as $item) {
     $fresh[$item['slug']] = $item;
 }
 $check(($fresh['market-demo']['reason'] ?? '') === 'remote_disabled', 'remote install switch disables install');
-
-Config::set('market.endpoint', '');
-$check(MarketClient::endpoint() === '', 'empty endpoint');
-$empty = MarketClient::items(false);
-$check($empty['ok'] === false && ($empty['error'] ?? '') === 'market_endpoint_missing', 'missing endpoint error');
 
 if ($oldCache === null) {
     @unlink($cacheFile);

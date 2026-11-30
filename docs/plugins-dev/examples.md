@@ -220,4 +220,4 @@ The `FooterInfo` directory is legacy. Migration `20261127_0003_footer_info_slug`
 - The admin page loads through `Admin\Registry`.
 - Settings save with a valid CSRF token.
 - Dynamic translations survive `php bin/migrate.php up`.
-- Three-language pages contain no literal translation keys.
+- Both language pages contain no literal translation keys.

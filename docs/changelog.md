@@ -4,6 +4,28 @@ All notable changes to LabPress are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions are ordered from newest to oldest.
 
+## [1.4.1] - 2026-11-30
+
+### Added
+
+- Admin **Settings → System Update** page (`?view=system-update`): GitHub tag check, cached update status, online source-ZIP update, offline ZIP upload, environment preflight, update lock, file/database backups, and last-result reporting.
+- `core/Update/ReleaseClient.php` and `core/Update/UpdateManager.php`: stable `vX.Y.Z` tag selection, GitHub archive download, ZIP root/entry/size/compression checks, core-version detection, staged replacement, migration run, rollback on replacement failure, audit logging, and `storage/update.lock` protection.
+- `tests/update.php` and CI syntax/update checks for the new module.
+- Semantic Font Awesome icons for every current admin sidebar parent and child item; the default `fa-circle-notch` fallback was removed.
+- Small public-site polish: smoother typography, section anchor offsets, subtle stat-card hover, clearer focus rings, and reduced-motion support.
+
+### Changed
+
+- Admin language switching now uses `lp_admin_url_for_lang()`, which keeps the current `/admin/...` path and only replaces the `lang` query parameter. This avoids the language-prefixed admin URLs that 404 under the current Nginx rules.
+- Plugin market endpoint is now built into the core (`MarketClient::DEFAULT_ENDPOINT`); `storage/config/site.php` no longer needs a `market.endpoint` value, and the admin market page no longer asks operators to configure one.
+- Admin menu icons and submenu icon layout were normalized in `admin-header.php` / `admin.css`.
+- `LABPRESS_VERSION` is now `1.4.1`.
+
+### Removed
+
+- Japanese core and plugin language packs (`languages/ja_JP`, `plugins/footer-info/languages/ja_JP`), Japanese locale checks in `tools/i18n-check.php`, and current docs/examples that advertised `/ja` URLs.
+- The obsolete `market.endpoint` configuration key and its admin warning strings.
+
 ## [1.4.0] - 2026-11-27
 
 ### Added

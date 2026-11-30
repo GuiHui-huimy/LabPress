@@ -9,7 +9,7 @@ use RuntimeException;
 /**
  * Small plugin-market client.
  *
- * The registry is a trusted deployment setting (`market.endpoint`), not a
+ * The registry is the built-in official endpoint (`DEFAULT_ENDPOINT`), not a
  * user-supplied URL. Package downloads are restricted to HTTPS (or localhost
  * when `market.allow_http` is enabled for development) and every byte is
  * checked against the manifest sha256 before the installer sees it.
@@ -17,14 +17,17 @@ use RuntimeException;
 final class MarketClient
 {
     /**
+     * 官方插件市场清单地址。该地址随核心代码发布，后台不提供修改入口。
+     * 官方市场核心上线后，只需要替换这一个常量。
+     */
+    public const DEFAULT_ENDPOINT = 'https://market.hui-my.lab/api/v1/plugins';
+
+    /**
      * @return array{ok:bool,items:array<int,array<string,mixed>>,error?:string,stale?:bool}
      */
     public static function items(bool $force = false): array
     {
         $endpoint = self::endpoint();
-        if ($endpoint === '') {
-            return ['ok' => false, 'items' => [], 'error' => 'market_endpoint_missing'];
-        }
 
         $cacheFile = LABPRESS_STORAGE . '/cache/market.json';
         $ttl = max(30, (int)Config::get('market.cache_ttl', 300));
@@ -121,7 +124,7 @@ final class MarketClient
 
     public static function endpoint(): string
     {
-        return trim((string)Config::get('market.endpoint', ''));
+        return self::DEFAULT_ENDPOINT;
     }
 
     /**

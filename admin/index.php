@@ -46,6 +46,7 @@ $menu = [
         'children' => [
             'site-config' => ['title' => __('site_config', 'admin'), 'perm' => 'all'],
             'nav-menus'   => ['title' => __('nav_menus', 'admin'), 'perm' => 'all'],
+            'system-update' => ['title' => __('system_update_menu', 'admin'), 'perm' => 'all'],
         ]
     ],
     'plugins' => [

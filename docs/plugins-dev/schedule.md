@@ -7,7 +7,7 @@ LabPress v1.4.0 ships a small file-backed scheduler for deployment work that sho
 | Job | Interval | What it does |
 |---|---|---|
 | `backup` | 24 hours | Writes a gzip-compressed logical SQL dump to `storage/backups/`, keeps the newest 7 files. |
-| `cache_warm` | 1 hour | Loads locale metadata and refreshes the market index when `market.endpoint` is set. |
+| `cache_warm` | 1 hour | Loads locale metadata and refreshes the built-in market index. |
 | `market_check` | 6 hours | Re-fetches the market index and counts incompatible packages. |
 
 ## Running

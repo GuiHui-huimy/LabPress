@@ -19,7 +19,7 @@ The expected final schema version remains `20261127_0004_official_plugin_version
 
 Public pages now use a language prefix:
 
-- `/zh/projects`, `/en/projects`, `/ja/projects`
+- `/zh/projects`, `/en/projects`
 - `/zh/` for the homepage
 - `/zh/assets/...` for static files under a prefix
 
@@ -36,11 +36,10 @@ The repository includes `router.php` and additive `.htaccess` rules. Apache host
 
 ## 3. Plugin Market
 
-The market is disabled until configured. Add a `market` block to `storage/config/site.php`:
+As of v1.4.1 the registry endpoint is built into the core (`MarketClient::DEFAULT_ENDPOINT`) and no longer lives in `storage/config/site.php`. Keep only the optional runtime keys:
 
 ```php
 'market' => [
-    'endpoint' => 'https://plugins.example.com/registry.json',
     'cache_ttl' => 300,
     'remote_install' => false,
     'allowed_hosts' => [],
@@ -48,7 +47,7 @@ The market is disabled until configured. Add a `market` block to `storage/config
 ],
 ```
 
-Keep `remote_install` false for browsing only. When enabling installation, provide an allowlist and publish SHA-256 values in the registry. Downloads are HTTPS-only, limited to 20MB, resolved to public IPs, and checked again after installation. Installed plugins are discovered but not activated automatically.
+`market.endpoint` from 1.4.0 is ignored and can be deleted. Keep `remote_install` false for browsing only. When enabling installation, provide an allowlist and publish SHA-256 values in the registry. Downloads are HTTPS-only, limited to 20MB, resolved to public IPs, and checked again after installation. Installed plugins are discovered but not activated automatically.
 
 The admin page is **Plugins → Plugin Market** (`?view=plugins-market`). It renders from the server-side registry; the browser never supplies the download URL or hash.
 
@@ -97,7 +96,7 @@ php bin/make-plugin.php --slug=reading-list --name="Reading List" --with-content
 
 ## 7. Post-Upgrade Checks
 
-- Homepage and all nine public page types return 200 in `zh_CN`, `en_US`, and `ja_JP`.
+- Homepage and all nine public page types return 200 in `zh_CN` and `en_US`.
 - Language-prefixed assets load with the correct MIME type.
 - Legacy `?lang=` links redirect once, without a redirect loop.
 - Admin login, plugin list, plugin market, schedule, traces, and debug pages render without warnings.

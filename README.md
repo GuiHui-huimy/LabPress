@@ -264,8 +264,6 @@ LabPress/
 │ │ ├── projects.php
 │ │ ├── tools.php
 │ │ └── publications.php
-│ └── ja_JP/
-│ └── locale.json # Metadata; falls back to en_US until a full pack lands
 │
 ├── core/I18n/ # Translator, entity registry, translation repository
 │

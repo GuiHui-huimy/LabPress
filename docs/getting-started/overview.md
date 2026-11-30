@@ -190,8 +190,7 @@ LabPress/
 │   └── footer.php
 ├── languages/
 │   ├── zh_CN/                    # core language pack
-│   ├── en_US/
-│   └── ja_JP/                    # metadata; falls back to en_US
+│   └── en_US/
 ├── plugins/
 │   ├── dynamic-multilang/        # 3.0.0
 │   ├── footer-info/              # 3.0.0

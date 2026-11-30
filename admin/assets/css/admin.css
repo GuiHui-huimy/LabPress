@@ -214,27 +214,24 @@ p:last-child { margin-bottom: 0; }
     flex-shrink: 0;
 }
 .sub-item {
-    padding: 8px 20px 8px 46px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 8px 20px 8px 50px;
     font-size: 11px;
     letter-spacing: .3px;
     color: #7f7f7f;
     border-left: 2px solid transparent;
 }
-.sub-item::before {
-    content: "";
+.sub-item i {
     position: absolute;
-    left: 30px;
-    width: 5px;
-    height: 1px;
-    background: #555;
+    left: 28px;
+    width: 14px;
+    font-size: 11px;
+    color: #666;
 }
-.sub-item:hover::before { background: #999; }
-.sub-item.active {
-    color: #fff;
-    background: rgba(255,255,255,.04);
-    border-left-color: var(--c-wine);
-}
-.sub-item.active::before { background: var(--c-wine-soft); }
+.sub-item:hover i { color: #b7b7b7; }
+.sub-item.active i { color: var(--c-wine-soft); }
 
 .logout-item {
     margin-top: auto;
@@ -1069,6 +1066,69 @@ hr { border: 0; border-top: 1px solid var(--c-line-soft); margin: 22px 0; }
 .debug-kpi strong {
     font-size: 18px;
     color: var(--c-strong);
+}
+
+.update-version-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.update-version-box {
+    border: 1px solid var(--c-line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--c-soft, #f7f7f5);
+}
+
+.update-version-box span {
+    display: block;
+    color: var(--c-muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.update-version-box strong {
+    color: var(--c-strong);
+    font-size: 17px;
+}
+
+.update-version-box strong.update-available {
+    color: var(--c-wine);
+}
+
+.update-release {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    margin-top: 10px;
+    border: 1px solid #e7d9d9;
+    border-radius: 10px;
+    background: #fdfafa;
+}
+
+.update-release h4 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.update-release p {
+    margin: 0;
+    font-size: 11px;
+}
+
+@media (max-width: 720px) {
+    .update-version-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .update-release {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
 
 @media (max-width: 960px) {

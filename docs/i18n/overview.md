@@ -58,7 +58,7 @@ languages/
 │   ├── projects.php
 │   ├── tools.php
 │   └── publications.php
-├── en_US/
+└── en_US/
 │   ├── lang.config
 │   ├── common.php
 │   ├── index.php
@@ -67,17 +67,9 @@ languages/
 │   ├── projects.php
 │   ├── tools.php
 │   └── publications.php
-└── ja_JP/
-    └── locale.json
 ```
 
-`lang.config` supplies the display metadata used by both language switchers. A newer locale can use `locale.json` instead:
-
-```json
-{"name":"日本語","locale":"ja_JP","flag":"🇯🇵","fallback":"en_US"}
-```
-
-`ja_JP` currently declares `en_US` as its fallback; missing Japanese keys resolve to English rather than rendering a bare key.
+`lang.config` supplies the display metadata used by both language switchers. A locale can also use a `locale.json` metadata file when its catalog is not complete yet.
 
 ```php
 <?php
@@ -119,7 +111,7 @@ The plugin branch reads `plugins/{slug}/languages/{locale}/plugin.php` directly 
 
 ### 2.3 Fallback chain
 
-`Translator` replaces the ad-hoc loader. It resolves an exact locale, the language family (`en`), the locale metadata fallback (`en_US`), and the site default in that order. Each lookup is isolated by `locale + module`, so a plugin catalog cannot leak into core keys. `ja_JP` uses this chain until a full Japanese catalog is added.
+`Translator` replaces the ad-hoc loader. It resolves an exact locale, the language family (`en`), the locale metadata fallback (`en_US`), and the site default in that order. Each lookup is isolated by `locale + module`, so a plugin catalog cannot leak into core keys.
 
 The same `plugin:` rule applies to the manifest and settings pages. If an upgrade suddenly shows raw keys such as `ml_plugin_name`, the first check is the second argument of `__()`. It is almost always missing the `plugin:` prefix.
 

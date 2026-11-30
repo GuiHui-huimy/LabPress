@@ -80,7 +80,7 @@ function ml_render_admin_language_switcher($context = 'admin') {
         $label = (string)($language['name'] ?? $localeCode);
         $active = $localeCode === $current ? ' is-active' : '';
         echo '<a class="ml-lang-link' . $active . '" '
-            . 'href="' . e(lp_url_for_lang($localeCode)) . '" '
+            . 'href="' . e(lp_admin_url_for_lang($localeCode)) . '" '
             . 'hreflang="' . e(str_replace('_', '-', $localeCode)) . '">'
             . e($label) . '</a>';
     }

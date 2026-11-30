@@ -33,7 +33,7 @@ The old `footer_info` table and legacy translation columns are **not dropped**. 
 
 - Core language lookup now prefers `languages/{locale}/{module}.php` with a fallback chain.
 - Plugin UI strings prefer `plugins/{slug}/languages/{locale}/plugin.php`; legacy `languages/{locale}.php` files still work.
-- `ja_JP` is introduced with `locale.json` and falls back to `en_US`.
+- `ja_JP` is introduced with `locale.json` and falls back to `en_US`; this locale was removed in v1.4.1.
 
 To verify coverage:
 
@@ -54,7 +54,7 @@ Requests to `api/plugin-install-from-url.php` must include a `sha256` value. Dow
 
 ## 6. Post-Upgrade Checks
 
-- Visit the homepage in `zh_CN`, `en_US`, and `ja_JP`; no literal translation keys should appear.
+- Visit the homepage in `zh_CN` and `en_US`; no literal translation keys should appear.
 - Open **Plugins → Installed Plugins** and confirm both official plugins are `3.0.0`.
 - Open Footer Info settings and confirm the old footer text was migrated.
 - Open Dynamic Multi-Language and confirm existing translations are visible.

@@ -47,7 +47,7 @@ languages/
 │   ├── projects.php
 │   ├── tools.php
 │   └── publications.php
-├── en_US/
+└── en_US/
 │   ├── lang.config
 │   ├── common.php
 │   ├── index.php
@@ -56,8 +56,6 @@ languages/
 │   ├── projects.php
 │   ├── tools.php
 │   └── publications.php
-└── ja_JP/
-    └── locale.json
 ```
 
 Each language directory contains:
@@ -101,9 +99,9 @@ The metadata is used by:
 
 - The frontend language switcher.
 - The admin language switcher.
-- `Translator::chain()` for the declared `fallback` (for example `ja_JP → en_US`).
+- `Translator::chain()` for a declared `fallback` (for example a locale falling back to `en_US`).
 
-A locale that has no full language files can still be listed with a `locale.json` metadata file. In 1.3.0 this is how `ja_JP` is introduced before a complete Japanese catalog is authored.
+A locale that has no full language files can still be listed with a `locale.json` metadata file.
 
 - The **Site Language** dropdown in the admin settings page.
 - The Dynamic Multi-Language plugin’s source locale selector.
