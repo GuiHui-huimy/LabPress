@@ -44,6 +44,8 @@ foreach ($scanRoots as $dir) {
     }
 }
 
+sort($files, SORT_STRING);
+
 $hooks = [];
 foreach ($files as $file) {
     $relative = str_replace('\\', '/', substr($file, strlen($root) + 1));
